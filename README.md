@@ -1,97 +1,145 @@
+<div align="center">
+
 # Chess Fight
 
-Xadrez para Windows escrito em Python com pygame-ce: tabuleiro em 2D ou em perspectiva, adversário
-próprio, desafios de mate e temas configuráveis.
+Xadrez para Windows escrito em Python: tabuleiro em 2D ou em perspectiva, adversário próprio, desafios de mate
+e temas configuráveis
 
-![Menu principal](docs/menu.png)
+[![Testes](https://github.com/EduardoxDev/chess-fight/actions/workflows/testes.yml/badge.svg)](https://github.com/EduardoxDev/chess-fight/actions/workflows/testes.yml)
+[![Versão](https://img.shields.io/github/v/release/EduardoxDev/chess-fight?label=vers%C3%A3o)](https://github.com/EduardoxDev/chess-fight/releases/latest)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)](LICENSE)
 
-## Baixar e jogar
+**[Baixar para Windows](https://github.com/EduardoxDev/chess-fight/releases/latest/download/ChessFight.exe)**
 
-Baixe o `ChessFight.exe` na página de [releases](../../releases) e abra. Não precisa instalar nada.
+Português · [English](README.en.md)
 
-> O Windows pode avisar que o programa é de um autor desconhecido, porque o executável não é assinado.
+![Menu principal com a partida da Ópera sendo jogada](docs/demo.gif)
 
-## O que tem
+</div>
 
-- Partidas contra o computador, em 5 níveis, ou entre duas pessoas no mesmo computador
-- Xadrez clássico ou Xadrez960, com roque, en passant, promoção, afogamento e empates
-- Relógio de 1 a 30 minutos, com ou sem acréscimo
-- Dica, desfazer, revisão de lances e barra de vantagem
-- 24 desafios de mate em 1 e em 2
-- 3 partidas clássicas para assistir e o histórico das suas, com exportação em PGN
-- 12 tabuleiros, 11 molduras, 10 estilos de peça, 7 fundos e 8 conjuntos prontos
+## Sumário
+
+- [Instalar](#instalar)
+- [Recursos](#recursos)
+- [Telas](#telas)
+- [Controles](#controles)
+- [Rodar pelo código](#rodar-pelo-código)
+- [Arquitetura](#arquitetura)
+- [O computador](#o-computador)
+- [Contribuir](#contribuir)
+
+## Instalar
+
+Baixe o [`ChessFight.exe`](https://github.com/EduardoxDev/chess-fight/releases/latest/download/ChessFight.exe)
+e abra. É um arquivo só, sem instalador.
+
+> O executável não é assinado, então o Windows pode exibir o aviso do SmartScreen. Para abrir, clique em
+> **Mais informações** e depois em **Executar assim mesmo**.
+
+## Recursos
+
+| | |
+|---|---|
+| **Modos** | Contra o computador em 5 níveis, ou duas pessoas no mesmo computador |
+| **Variantes** | Clássico e Xadrez960 |
+| **Regras** | Roque, en passant, promoção, afogamento, repetição, 50 lances e material insuficiente |
+| **Relógio** | De 1 a 30 minutos, com ou sem acréscimo |
+| **Análise** | Dica, desfazer, revisão de lances e barra de vantagem |
+| **Desafios** | 12 mates em 1 e 12 mates em 2, cada um com solução única verificada por teste |
+| **Partidas** | 3 clássicas para assistir, histórico das suas e exportação em PGN |
+| **Visual** | 12 tabuleiros, 11 molduras, 10 estilos de peça, 7 fundos e 8 conjuntos prontos |
+
+## Telas
 
 | Partida | Perspectiva |
 |---|---|
-| ![Partida](docs/partida.png) | ![Perspectiva](docs/perspectiva.png) |
-
-| Configurações | Desafios |
-|---|---|
-| ![Configurações](docs/configuracoes.png) | ![Desafios](docs/desafios.png) |
+| ![Partida com relógio e barra de vantagem](docs/partida.png) | ![Tabuleiro em perspectiva](docs/perspectiva.png) |
+| **Configurações** | **Desafios** |
+| ![Conjuntos de tema nas configurações](docs/configuracoes.png) | ![Lista de desafios de mate](docs/desafios.png) |
 
 ## Controles
 
 | Tecla ou mouse | Ação |
 |---|---|
-| Clique ou arraste | mover uma peça |
-| Botão direito | desenhar setas e círculos |
-| Setas, roda do mouse | rever lances |
-| `H` | dica |
-| `Z` | desfazer |
-| `F` | virar o tabuleiro |
-| `F11` | tela cheia |
-| `Esc` | voltar |
+| Clique ou arraste | Mover uma peça |
+| Botão direito | Desenhar setas e círculos |
+| Setas ou roda do mouse | Rever lances |
+| `H` | Dica |
+| `Z` | Desfazer |
+| `F` | Virar o tabuleiro |
+| `F11` | Tela cheia |
+| `Esc` | Voltar |
 
 No Xadrez960, para rocar, selecione o rei e clique na torre.
 
 ## Rodar pelo código
 
-Precisa de Python 3.10 ou mais novo.
+Requer Python 3.10 ou mais novo.
 
 ```bash
+git clone https://github.com/EduardoxDev/chess-fight.git
+cd chess-fight
 python -m venv .venv
-.venv\Scripts\activate        # no Linux e no macOS: source .venv/bin/activate
+.venv\Scripts\activate        # Linux e macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python ChessFight.py
 ```
 
-O jogo é desenvolvido no Windows. Em outros sistemas as letras usam a fonte padrão do pygame.
+O desenvolvimento é feito no Windows. Os testes também rodam no Linux, onde o texto usa a fonte padrão do pygame.
 
-## Desenvolver
+### Comandos de desenvolvimento
 
-```bash
-pip install -r requirements-dev.txt
-ruff check .                      # estilo
-python -m pytest                  # testes, sem abrir janela
-python ferramentas/fotos.py       # refaz as imagens deste README
-gerar_exe.bat                     # gera dist\ChessFight.exe
+| Comando | O que faz |
+|---|---|
+| `pip install -r requirements-dev.txt` | Instala as ferramentas |
+| `ruff check .` e `ruff format .` | Estilo do código |
+| `python -m pytest` | Testes, sem abrir janela |
+| `python ferramentas/fotos.py` | Refaz as capturas deste README |
+| `python ferramentas/animacao.py` | Refaz a animação (precisa do ffmpeg) |
+| `gerar_exe.bat` | Gera `dist\ChessFight.exe` |
+
+## Arquitetura
+
+As regras da partida não dependem da interface, e as telas não conhecem a geometria do tabuleiro: isso permite
+trocar entre 2D e perspectiva sem mudar o jogo.
+
+```mermaid
+flowchart LR
+    app[app.py<br>janela e telas] --> telas[telas/]
+    telas --> partida[partida.py<br>jogadas e relógio]
+    telas --> visao[visao.py<br>2D e perspectiva]
+    telas --> motor[motor.py<br>computador]
+    visao --> arte[arte.py<br>materiais e peças]
+    arte --> temas[temas.py<br>catálogo]
+    partida --> ajustes[ajustes.py<br>arquivos]
+    partida --> chess[(python-chess)]
+    motor --> chess
 ```
 
-### Como o código está organizado
-
 ```
-chessfight/
-  app.py          janela e troca de telas
-  partida.py      jogadas, relógio, resultado e arquivos
-  motor.py        o computador (minimax com poda alfa-beta)
-  problemas.py    verificação de mates forçados
-  visao.py        tabuleiro plano e em perspectiva
-  arte.py         materiais, peças e sombras
-  temas.py        catálogo de cores, molduras e níveis
-  ajustes.py      preferências salvas
-  telas/          uma tela por arquivo
-recursos/         peças em SVG e desafios
-tests/            testes automáticos
-ferramentas/      gerador de desafios e de capturas
+chessfight/     o jogo
+recursos/       peças em SVG e desafios
+tests/          testes automáticos
+ferramentas/    geradores de desafios, capturas e animação
+docs/           imagens
 ```
 
-Seus ajustes, placar e partida em andamento ficam em `%APPDATA%\ChessFight`.
+Ajustes, placar e partida em andamento ficam em `%APPDATA%\ChessFight`.
+
+Ao enviar uma tag `v*`, o GitHub Actions roda os testes, gera o executável e publica a release.
 
 ## O computador
 
-É um adversário próprio, escrito em Python: busca minimax com poda alfa-beta, extensão de capturas e
-tabelas de posição simples. Serve bem para iniciantes e intermediários. Não se compara a motores como o Stockfish.
+O adversário é próprio, escrito em Python: minimax com poda alfa-beta, aprofundamento iterativo, extensão de
+capturas e tabelas de posição simples. Atende iniciantes e intermediários e não se compara a motores como o
+Stockfish.
+
+## Contribuir
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). Problemas e ideias vão nas [issues](https://github.com/EduardoxDev/chess-fight/issues),
+e as mudanças de cada versão estão no [CHANGELOG](CHANGELOG.md).
 
 ## Licença
 
-[GPL-3.0-or-later](LICENSE). Autores das peças e das bibliotecas em [CREDITOS.md](CREDITOS.md).
+[GPL-3.0-or-later](LICENSE). Os autores das peças e das bibliotecas estão em [CREDITOS.md](CREDITOS.md).

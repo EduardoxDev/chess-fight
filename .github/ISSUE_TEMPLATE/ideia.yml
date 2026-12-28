@@ -1,0 +1,9 @@
+name: Ideia
+description: Sugerir um recurso ou uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: O que você gostaria que o jogo fizesse
+    validations:
+      required: true

@@ -1,0 +1,21 @@
+name: Problema
+description: Algo não funcionou como esperado
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: O que aconteceu
+      description: O que você esperava e o que apareceu
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Como repetir
+      placeholder: |
+        1. Abri o jogo
+        2. ...
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versão do Windows e do jogo
