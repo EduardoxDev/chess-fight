@@ -1,10 +1,10 @@
 version: 2
 updates:
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: monthly
+  # só as ações do CI; as dependências Python usam versão mínima de propósito
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      acoes:
+        patterns: ["*"]
