@@ -1,0 +1,98 @@
+[
+ {
+  "lances": 1,
+  "fen": "r1bqk1n1/1p1ppp2/B7/2pP4/8/PP6/2QB1r2/RN2K1R1 w Qq - 0 15"
+ },
+ {
+  "lances": 1,
+  "fen": "4kb2/B2Rp3/5p2/8/4B3/8/1q6/3QK3 w - - 0 25"
+ },
+ {
+  "lances": 1,
+  "fen": "1Qb1kb2/r3pp2/3p4/2p5/2P3B1/8/3PPK1P/RqB4R w - - 0 18"
+ },
+ {
+  "lances": 1,
+  "fen": "1rbqkb2/R1ppp3/1p3p2/6N1/2PP3p/3Q3P/5KP1/1N3BR1 w - - 1 15"
+ },
+ {
+  "lances": 1,
+  "fen": "rn1k1bn1/1p2pp1r/2Q5/8/8/pP5N/P2KPPP1/2R2B1R w - - 1 19"
+ },
+ {
+  "lances": 1,
+  "fen": "r3k3/4pn2/pn2B3/8/p4P2/4P3/7P/R3K1R1 w q - 1 25"
+ },
+ {
+  "lances": 1,
+  "fen": "1Rb1kb2/p3pp1r/3p4/1qp5/2P5/6PB/P2PP3/2B1K1N1 w - - 4 15"
+ },
+ {
+  "lances": 1,
+  "fen": "2b2b1r/8/7p/6QP/1p6/1P2Pk2/2K4P/5B2 w - - 3 34"
+ },
+ {
+  "lances": 1,
+  "fen": "5k1r/4pp1p/8/3p1n2/8/1Q1P3P/P3P3/5KR1 w - - 2 22"
+ },
+ {
+  "lances": 1,
+  "fen": "2q2k1r/2pppp2/8/6p1/8/5P2/2PPK2Q/1N6 w - - 0 20"
+ },
+ {
+  "lances": 1,
+  "fen": "2r1kr2/1p2pp2/p7/3Kp2p/8/1PQ5/P5PP/R4bNR w - - 2 20"
+ },
+ {
+  "lances": 1,
+  "fen": "2bqk1nb/1pppp3/2n4p/8/4P3/NQ6/3P1PPP/2R1KB1R w K - 0 12"
+ },
+ {
+  "lances": 2,
+  "fen": "2bqkbn1/2ppp1p1/8/7r/5P2/1P3B2/P2P1PP1/R1B1K1NR w KQ - 1 11"
+ },
+ {
+  "lances": 2,
+  "fen": "3qk1nr/rp2pp1p/B5pB/4p3/3pN3/8/1PQ1KPPP/7R w k - 0 13"
+ },
+ {
+  "lances": 2,
+  "fen": "1r3k1r/pp1Q1ppp/2B5/4p2n/P3P2P/5P2/4N1P1/bN2K2R w K - 1 15"
+ },
+ {
+  "lances": 2,
+  "fen": "4kbnr/1B1pppp1/8/4q2p/8/2P5/3P1PPP/RNnK2NR w k - 0 12"
+ },
+ {
+  "lances": 2,
+  "fen": "rnb1k1n1/pp1R1p2/8/4p1p1/8/5K2/2P1P3/2bQ2NR w q - 0 16"
+ },
+ {
+  "lances": 2,
+  "fen": "5bnr/r3p1p1/1p5p/pB3P1k/1P2P1NP/8/P2P1K2/R1B4R w - - 0 19"
+ },
+ {
+  "lances": 2,
+  "fen": "2bqk3/2ppn3/2n1R1p1/8/1P1r4/3Q3p/8/4KBN1 w - - 2 19"
+ },
+ {
+  "lances": 2,
+  "fen": "5kr1/3Bp1p1/8/8/8/8/6rP/2BK3R w - - 0 23"
+ },
+ {
+  "lances": 2,
+  "fen": "r3kbnR/1p2p3/4B3/p5Q1/6p1/6K1/1PP5/qN4N1 w q - 0 21"
+ },
+ {
+  "lances": 2,
+  "fen": "r5nr/p1p3p1/n3R2p/3K3k/1B3Q1P/2P5/3P1PP1/R7 w - - 3 24"
+ },
+ {
+  "lances": 2,
+  "fen": "2bqkb2/2p1p3/2Ppr3/5p2/3N1P2/2PP2KQ/8/2B5 w - - 4 27"
+ },
+ {
+  "lances": 2,
+  "fen": "4kr2/1r1ppp1p/2p5/2p5/R3b2P/6P1/3b1P1R/5KN1 w - - 6 19"
+ }
+]

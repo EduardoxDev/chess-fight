@@ -1,0 +1,24 @@
+name: Publicar o .exe
+
+# Ao enviar uma tag como v1.0.0, o GitHub gera o executável e anexa a uma release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: pyinstaller --onefile --windowed --name ChessFight --icon icone.ico --add-data "recursos;recursos" ChessFight.py
+      - run: gh release create $env:GITHUB_REF_NAME dist/ChessFight.exe --title "Chess Fight $env:GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

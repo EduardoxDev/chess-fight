@@ -1,0 +1,87 @@
+"""Escolher e arrastar peças; usado pela partida e pelos desafios."""
+
+import chess
+import pygame
+
+from ..visao import OURO
+from .base import Tela
+
+DURACAO = [0, 140, 230, 420]  # ms, por velocidade de animação
+
+
+class ComTabuleiro(Tela):
+    """A tela filha define `tabuleiro()`, `pode_mexer()` e `tentar()`."""
+
+    def __init__(self, app):
+        super().__init__(app)
+        self.escolhida = None
+        self.arrastando = False
+        self.animacao = None
+
+    def animar(self, t, jogada):
+        """Chamar antes de fazer a jogada em `t`."""
+        casa = jogada.to_square
+        if t.is_en_passant(jogada):
+            casa = chess.square(chess.square_file(casa), chess.square_rank(jogada.from_square))
+        morta = t.piece_at(casa) if t.is_capture(jogada) else None
+        if self.ajustes.animacao:
+            self.animacao = jogada, pygame.time.get_ticks(), morta, casa
+
+    def pecas_em_jogo(self, t):
+        v = self.visao
+        if t.move_stack and self.ajustes.destacar_ultimo:
+            ultima = t.peek()
+            v.pintar(self.sup, ultima.from_square, OURO, 95)
+            v.pintar(self.sup, ultima.to_square, OURO, 95)
+        if t.is_check():
+            v.xeque(self.sup, t.king(t.turn))
+        sobre = v.casa_em(self.mouse)
+        erguidas = {}
+        if self.escolhida is not None:
+            v.pintar(self.sup, self.escolhida, OURO, 150)
+            if self.ajustes.mostrar_jogadas:
+                v.marcar_destinos(self.sup, t, self.escolhida, sobre)
+            erguidas[self.escolhida] = 0.45
+        elif sobre is not None and self.pode_mexer() and t.color_at(sobre) == t.turn:
+            erguidas[sobre] = 0.2
+
+        escondidas = {self.escolhida} if self.arrastando else set()
+        anim = None
+        if self.animacao:
+            jogada, inicio, morta, onde = self.animacao
+            avanco = (pygame.time.get_ticks() - inicio) / DURACAO[self.ajustes.animacao or 2]
+            if avanco >= 1 or t.piece_at(jogada.to_square) is None:
+                self.animacao = None
+            else:
+                anim = jogada, avanco, morta, onde
+                escondidas.add(jogada.to_square)
+        v.pecas(self.sup, t, escondidas, erguidas)
+
+        if anim:
+            jogada, avanco, morta, onde = anim
+            if morta:  # a capturada some aos poucos
+                v.peca_na_casa(self.sup, morta.symbol(), onde, alfa=int(255 * (1 - avanco)))
+            v.peca_andando(
+                self.sup, t.piece_at(jogada.to_square).symbol(), jogada.from_square, jogada.to_square, avanco
+            )
+        if self.arrastando and self.escolhida is not None:
+            v.peca_no_ponto(self.sup, t.piece_at(self.escolhida).symbol(), self.mouse)
+
+    def apertou_casa(self, casa):
+        if not self.pode_mexer():
+            return
+        t = self.tabuleiro()
+        if self.escolhida is not None and self.tentar(self.escolhida, casa, True):
+            return
+        if t.color_at(casa) == t.turn:
+            self.escolhida, self.arrastando = casa, True
+        else:
+            self.escolhida = None
+
+    def soltou(self, ponto):
+        if not self.arrastando:
+            return
+        self.arrastando = False
+        casa = self.visao.casa_em(ponto)
+        if casa is not None and casa != self.escolhida:
+            self.tentar(self.escolhida, casa, False)
