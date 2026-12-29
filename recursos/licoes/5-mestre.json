@@ -1,0 +1,54 @@
+{
+ "nivel": "Mestre e grande mestre",
+ "resumo": "Sacrifício, profilaxia, finais teóricos e partidas clássicas. O app mostra as ideias; chegar a mestre pede anos de jogo e estudo.",
+ "partidas": {
+  "opera": {"nome": "Morphy contra o Duque de Brunswick e o Conde Isouard, Paris, 1858", "lances": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#"},
+  "seculo": {"nome": "Donald Byrne contra Bobby Fischer, Nova York, 1956", "lances": "Nf3 Nf6 c4 g6 Nc3 Bg7 d4 O-O Bf4 d5 Qb3 dxc4 Qxc4 c6 e4 Nbd7 Rd1 Nb6 Qc5 Bg4 Bg5 Na4 Qa3 Nxc3 bxc3 Nxe4 Bxe7 Qb6 Bc4 Nxc3 Bc5 Rfe8+ Kf1 Be6 Bxb6 Bxc4+ Kg1 Ne2+ Kf1 Nxd4+ Kg1 Ne2+ Kf1 Nc3+ Kg1 axb6 Qb4 Ra4 Qxb6 Nxd1 h3 Rxa2 Kh2 Nxf2 Re1 Rxe1 Qd8+ Bf8 Nxe1 Bd5 Nf3 Ne4 Qb8 b5 h4 h5 Ne5 Kg7 Kg1 Bc5+ Kf1 Ng3+ Ke1 Bb4+ Kd1 Bb3+ Kc1 Ne2+ Kb1 Nc3+ Kc1 Rc2#"},
+  "kasparov": {"nome": "Garry Kasparov contra Veselin Topalov, Wijk aan Zee, 1999", "lances": "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 Nge2 Nbd7 Bh6 Bxh6 Qxh6 Bb7 a3 e5 O-O-O Qe7 Kb1 a6 Nc1 O-O-O Nb3 exd4 Rxd4 c5 Rd1 Nb6 g3 Kb8 Na5 Ba8 Bh3 d5 Qf4+ Ka7 Rhe1 d4 Nd5 Nbxd5 exd5 Qd6 Rxd4 cxd4 Re7+ Kb6 Qxd4+ Kxa5 b4+ Ka4 Qc3 Qxd5 Ra7 Bb7 Rxb7 Qc4 Qxf6 Kxa3 Qxa6+ Kxb4 c3+ Kxc3 Qa1+ Kd2 Qb2+ Kd1 Bf1 Rd2 Rd7 Rxd7 Bxc4 bxc4 Qxh8 Rd3 Qa8 c3 Qa4+ Ke1 f4 f5 Kc1 Rd2 Qa7"}
+ },
+ "licoes": [
+  {"id": "sacrificio", "titulo": "Sacrifício posicional", "passos": [
+   {"partida": "opera", "lance": 18, "texto": "Sacrifício posicional é entregar material sem mate à vista, em troca de vantagens que duram: peças ativas, rei inimigo preso, iniciativa (ser quem faz as ameaças). Morphy tem todas as peças prontas e o rei preto ainda no meio. O que ele jogou?", "dica": "O cavalo de c3 abre o caminho.", "certo": "Cavalo por dois peões: as linhas se abrem contra o rei preto."},
+   {"partida": "opera", "lance": 24, "texto": "Agora uma torre por um cavalo. O cavalo de d7 está cravado e é o que segura a posição das pretas. O que Morphy jogou?", "dica": "Capture a peça cravada.", "certo": "A outra torre entra em seguida no mesmo lugar, e as pretas não conseguem se soltar."}
+  ]},
+  {"id": "profilaxia", "titulo": "Profilaxia", "passos": [
+   {"fen": "4r1k1/5ppp/8/8/8/8/R4PPP/6K1 w - - 0 1", "setas": ["e8e1"], "texto": "Profilaxia é prevenir: antes de perguntar o que você quer, pergunte o que o adversário quer, e tire isso dele. As pretas ameaçam mate no corredor com a torre. Previna.", "criterio": "impede_mate", "dica": "Dê uma saída ao rei, ou vigie a casa e1.", "certo": "Ameaça desfeita antes de existir. Muitos abrem a saída com h3."},
+   {"fen": "4k3/8/8/8/1n6/8/8/R3K3 w - - 0 1", "casas": ["c2"], "setas": ["b4c2"], "texto": "As pretas querem pular o cavalo em c2 e atacar o rei e a torre juntos. Proteja a casa c2 antes.", "criterio": "cobre:c2", "dica": "Traga o rei ou a torre para vigiar c2.", "certo": "O garfo deixou de existir."}
+  ]},
+  {"id": "lucena", "titulo": "Posição de Lucena", "passos": [
+   {"fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1", "texto": "A posição de Lucena é o final de torre mais famoso para quem tem o peão. O seu peão está a um passo, mas o rei está na frente dele. Primeiro, afaste o rei preto com um xeque.", "criterio": "tabela", "lances": ["c1d1"], "dica": "Xeque pela coluna d.", "certo": "O rei preto se afasta uma coluna.", "resposta": "d7e7"},
+   {"texto": "Agora a ponte: leve a torre à quarta fileira. Mais tarde ela vai bloquear os xeques.", "criterio": "tabela", "lances": ["d1d4"], "dica": "Torre para d4.", "certo": "A ponte está pronta.", "resposta": "a2a1"},
+   {"texto": "O rei sai de trás do peão.", "criterio": "tabela", "lances": ["b8c7"], "dica": "Rei para c7.", "certo": "Começam os xeques.", "resposta": "a1c1"},
+   {"texto": "Aproxime o rei da torre preta.", "criterio": "tabela", "lances": ["c7b6"], "dica": "Rei para b6.", "certo": "Mais um xeque vem aí.", "resposta": "c1b1"},
+   {"texto": "Siga descendo.", "criterio": "tabela", "lances": ["b6c6"], "dica": "Rei para c6.", "certo": "Falta só fechar a ponte.", "resposta": "b1c1"},
+   {"texto": "Desça o rei mais um passo.", "criterio": "tabela", "lances": ["c6b5"], "dica": "Rei para b5.", "certo": "Último xeque.", "resposta": "c1b1"},
+   {"texto": "Agora use a ponte: bloqueie o xeque com a torre.", "criterio": "tabela", "lances": ["d4b4"], "dica": "Torre entre o seu rei e a torre preta.", "certo": "Ponte feita. Não há mais xeques e o peão vira dama."}
+  ]},
+  {"id": "philidor", "titulo": "Posição de Philidor", "passos": [
+   {"fen": "4k3/7R/r7/4PK2/8/8/8/8 b - - 0 1", "casas": ["a6"], "texto": "Philidor é a defesa para quem está sem o peão. Você tem as pretas. Enquanto o peão não passar, a sua torre fica na sexta fileira (a terceira, do seu lado), impedindo o rei branco de avançar. Faça um lance de espera que mantenha essa barreira.", "criterio": "tabela", "lances": ["a6b6", "a6c6"], "dica": "Deslize a torre sem sair da fileira 6.", "certo": "A barreira continua. As brancas não progridem."},
+   {"fen": "4k3/7R/4P3/5K2/8/8/r7/8 b - - 0 1", "setas": ["a2a1"], "texto": "Assim que o peão avança para a sexta, o rei branco perde o esconderijo. Então a torre vai para o fundo e dá xeques por trás. Leve a torre para longe, na primeira fileira das brancas, ou dê um xeque.", "criterio": "tabela", "lances": ["a2a1", "a2f2"], "dica": "Há duas boas respostas: ir bem para trás ou dar xeque já.", "certo": "Xeques sem parar ou peão vigiado: empate."}
+  ]},
+  {"id": "reti", "titulo": "O estudo de Réti", "passos": [
+   {"fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1", "texto": "Estudo é uma posição composta para ensinar uma ideia. Neste, de Richard Réti (1921), parece impossível alcançar o peão preto. As brancas empatam com um único lance, que persegue dois objetivos ao mesmo tempo.", "criterio": "tabela_exata", "lances": ["h8g7"], "unica": true, "dica": "Ande na diagonal.", "certo": "Pela diagonal o rei se aproxima do peão preto e do seu próprio peão com o mesmo passo.", "resposta": "h5h4"},
+   {"texto": "Continue pela diagonal.", "criterio": "tabela_exata", "lances": ["g7f6"], "unica": true, "dica": "Mais um passo em direção ao centro.", "certo": "Se o peão preto avançar, o seu rei entra no quadrado; se o rei preto capturar em c6, também.", "resposta": "a6b6"},
+   {"texto": "Feche o estudo.", "criterio": "tabela_exata", "lances": ["f6e5"], "unica": true, "dica": "Ainda pela diagonal, apoiando o peão.", "certo": "Os dois peões viram dama juntos, ou nenhum. Empate."}
+  ]},
+  {"id": "opera", "titulo": "A partida da Ópera", "passos": [
+   {"partida": "opera", "lance": 12, "texto": "Estudar partidas clássicas é adivinhar o lance do mestre e comparar. Morphy joga com as brancas. Ele acabou de desenvolver o bispo. Que lance ataca dois pontos ao mesmo tempo?", "dica": "A dama mira f7 e b7.", "certo": "Db3: pressão em f7 junto com o bispo, e em b7."},
+   {"partida": "opera", "lance": 22, "texto": "O rei preto segue no meio. Traga a última torre com o rei ficando seguro, num lance só.", "dica": "É um lance especial.", "certo": "Roque longo: a torre já nasce na coluna aberta."},
+   {"partida": "opera", "lance": 30, "texto": "O final é famoso. Morphy entrega a dama.", "dica": "Um xeque na última fileira.", "certo": "O cavalo preto é obrigado a capturar e abre a coluna d."},
+   {"partida": "opera", "lance": 32, "texto": "Termine a partida.", "dica": "A torre vai até o fundo.", "certo": "Xeque-mate. Morphy usou todas as peças; as pretas, quase nenhuma."}
+  ]},
+  {"id": "partida-do-seculo", "titulo": "A partida do século", "passos": [
+   {"partida": "seculo", "lance": 21, "texto": "Bobby Fischer, aos 13 anos, joga com as pretas. A dama branca está em c5 e o rei branco ainda não fez roque. Que salto de cavalo começou tudo?", "dica": "O cavalo vai para a borda.", "certo": "Ca4! Se o cavalo de c3 capturar, o outro cavalo preto toma o peão de e4."},
+   {"partida": "seculo", "lance": 33, "texto": "A dama de Fischer está atacada. Em vez de salvá-la, ele desenvolveu uma peça. Qual?", "dica": "O bispo de g4.", "certo": "Be6!! Entrega a dama e ganha um exército: torre, dois bispos e peão."},
+   {"partida": "seculo", "lance": 81, "texto": "Quarenta lances depois, o rei branco está sozinho. Dê o mate que terminou a partida.", "dica": "A torre vai para a segunda fileira.", "certo": "Tc2 mate."}
+  ]},
+  {"id": "kasparov", "titulo": "Kasparov contra Topalov", "passos": [
+   {"partida": "kasparov", "lance": 46, "texto": "Uma das combinações mais profundas já jogadas. Kasparov, com as brancas, entrega uma torre para arrastar o rei preto pelo tabuleiro. Como começou?", "dica": "A torre captura o peão de d4.", "certo": "Txd4!! O começo de uma sequência calculada muitos lances à frente."},
+   {"partida": "kasparov", "lance": 48, "texto": "As pretas aceitaram a torre. Continue o ataque.", "dica": "Xeque com a outra torre.", "certo": "Te7+: o rei é empurrado para fora."},
+   {"partida": "kasparov", "lance": 52, "texto": "O rei preto já está em a5. Empurre mais.", "dica": "Um xeque de peão.", "certo": "b4+: o rei preto é levado até o seu lado do tabuleiro."},
+   {"partida": "kasparov", "lance": 54, "texto": "Agora um lance quieto, que ameaça mate.", "dica": "A dama vai para c3.", "certo": "Dc3, ameaçando Db3 mate. Num ataque, o lance sem xeque costuma ser o mais difícil de ver."}
+  ]}
+ ]
+}

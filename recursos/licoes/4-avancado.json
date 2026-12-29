@@ -1,0 +1,38 @@
+{
+ "nivel": "Avançado",
+ "resumo": "Estrutura de peões, casas fracas, plano, cálculo e finais de torre.",
+ "licoes": [
+  {"id": "estrutura", "titulo": "Estrutura de peões", "passos": [
+   {"fen": "6k1/p4p1p/5p2/8/3P4/8/PP3PPP/6K1 w - - 0 1", "casas": ["f7", "f6", "a7", "d4"], "texto": "Peões não voltam, então o desenho deles dura o jogo todo. Dobrados (f7 e f6): dois na mesma coluna, um atrapalha o outro. Isolado (a7, d4): sem peão vizinho para defender. Passado: nenhum peão inimigo na frente nem nas colunas ao lado, como o de d4."},
+   {"texto": "Um peão passado deve andar, com apoio. Avance o seu.", "criterio": "ideia", "lances": ["d4d5"], "dica": "O peão de d não tem quem o detenha.", "certo": "Cada casa que ele avança obriga o adversário a gastar uma peça para vigiar."}
+  ]},
+  {"id": "ruptura", "titulo": "Ruptura", "passos": [
+   {"fen": "6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1", "texto": "Ruptura é sacrificar peões para que um deles passe. Sacrificar é entregar material de propósito para ganhar outra coisa. O rei preto está longe. Comece a ruptura.", "criterio": "tabela_depois", "lances": ["b5b6"], "dica": "O peão do meio abre o caminho.", "certo": "Qualquer captura das pretas deixa um dos seus passar. Elas capturam com o peão de a.", "resposta": "a7b6"},
+   {"texto": "Agora o segundo golpe.", "criterio": "tabela", "lances": ["c5c6"], "dica": "Ofereça o peão de c.", "certo": "Se bxc6, o peão de a corre até virar dama."}
+  ]},
+  {"id": "casa-fraca", "titulo": "Casas fracas", "passos": [
+   {"fen": "r1bq1rk1/pp2bppp/2np1n2/4p3/4P3/2N2N2/PPP1BPPP/R1BQ1RK1 w - - 0 9", "casas": ["d5"], "texto": "Casa fraca é a que nenhum peão do adversário consegue mais defender. A casa d5 é assim: não há peão preto em c ou em e que possa atacá-la. Uma peça sua ali vira um posto avançado. Ocupe a casa.", "criterio": "ideia", "lances": ["c3d5"], "dica": "Use o cavalo de c3.", "certo": "Cavalo em d5: ataca para os dois lados e incomoda tudo ao redor."}
+  ]},
+  {"id": "plano", "titulo": "Plano", "passos": [
+   {"fen": "r4rk1/pp2pppp/8/8/8/8/PP2PPPP/R4RK1 w - - 0 1", "casas": ["c1", "d1"], "texto": "Plano é escolher um objetivo e juntar as peças nele, em vez de fazer lances soltos. Primeiro passo de um plano comum: coluna aberta (sem peões) é estrada de torre. Ocupe uma coluna aberta.", "criterio": "ideia", "lances": ["f1c1", "f1d1", "a1c1", "a1d1"], "dica": "As colunas c e d não têm peões.", "certo": "A torre agora enxerga até o fim do tabuleiro."},
+   {"fen": "r5k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1", "casas": ["d7"], "texto": "O objetivo de uma coluna aberta é invadir. Na sétima fileira, a torre ataca os peões que ainda não saíram. Invada.", "criterio": "ideia", "lances": ["d1d7"], "dica": "Leve a torre até d7.", "certo": "Torre na sétima: os peões de b7 e f7 viram alvos."},
+   {"fen": "r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 8", "casas": ["c1"], "texto": "Quando não há golpe, melhore a sua pior peça: a que menos participa. O bispo de c1 ainda não saiu. Coloque-o no jogo.", "criterio": "ideia", "lances": ["c1e3", "c1g5"], "dica": "Há duas boas casas para esse bispo.", "certo": "Todas as peças em jogo. Agora as torres podem se ligar."}
+  ]},
+  {"id": "calculo", "titulo": "Cálculo", "passos": [
+   {"fen": "r6k/6pp/8/4N3/8/1Q6/8/6K1 w - - 0 1", "texto": "Calcular é ver os lances à frente, na cabeça. Comece sempre pelos xeques, depois capturas, depois ameaças, porque eles limitam as respostas. Esta é a famosa sequência do mate sufocado, em quatro lances. Comece com um xeque de cavalo.", "criterio": "xeque_forcado", "lances": ["e5f7"], "dica": "O cavalo vai para f7.", "certo": "O rei tem uma única casa.", "resposta": "h8g8"},
+   {"texto": "Agora o cavalo abre a diagonal da dama, e os dois dão xeque juntos.", "criterio": "mate:3", "lances": ["f7h6"], "dica": "Xeque duplo: cavalo para h6.", "certo": "Xeque duplo: só o rei pode responder.", "resposta": "g8h8"},
+   {"texto": "O lance mais bonito: entregue a dama.", "criterio": "mate:2", "lances": ["b3g8"], "unica": true, "dica": "A dama vai colada no rei.", "certo": "A torre é obrigada a capturar e tranca o próprio rei.", "resposta": "a8g8"},
+   {"texto": "Dê o mate.", "criterio": "mate:1", "lances": ["h6f7"], "unica": true, "dica": "O cavalo volta para f7.", "certo": "Mate sufocado: o rei morre cercado pelas próprias peças."}
+  ]},
+  {"id": "zugzwang", "titulo": "Zugzwang", "passos": [
+   {"fen": "kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1", "texto": "Zugzwang (palavra alemã) é quando ter de jogar é o que derrota: qualquer lance piora. Neste problema de Paul Morphy, há mate em dois lances. O primeiro não dá xeque e é o único que resolve.", "criterio": "mate:2", "lances": ["a1a6"], "unica": true, "dica": "Entregue a torre em a6.", "certo": "Se o peão capturar a torre, b7 é mate. Se o bispo sair, Txa7 é mate. As pretas são obrigadas a escolher.", "resposta": "b7a6"},
+   {"texto": "Termine.", "criterio": "mate:1", "lances": ["b6b7"], "unica": true, "dica": "O peão avança.", "certo": "Mate de peão."}
+  ]},
+  {"id": "torre-atras", "titulo": "Torre atrás do peão", "passos": [
+   {"fen": "8/4k3/8/8/P7/8/4K3/7R w - - 0 1", "setas": ["a4a8"], "casas": ["a1"], "texto": "Regra de ouro dos finais de torre, do mestre Siegbert Tarrasch: a torre rende mais atrás do peão passado, seja o seu ou o do adversário. Atrás dele, ela ganha espaço a cada passo do peão; na frente, vai ficando presa. Leve a torre para trás do seu peão.", "criterio": "tabela", "lances": ["h1a1"], "dica": "Atrás do peão branco é abaixo dele, na mesma coluna.", "certo": "Agora o peão pode avançar até o fim com a torre empurrando por trás."}
+  ]},
+  {"id": "cortar-o-rei", "titulo": "Cortar o rei", "passos": [
+   {"fen": "8/8/3k4/8/8/4P3/4K3/R7 w - - 0 1", "casas": ["c1"], "texto": "Cortar o rei é usar a torre como um muro, para o rei adversário não chegar perto do seu peão. Corte o rei preto pela coluna c ou pela fileira 5.", "criterio": "tabela", "lances": ["a1a5", "a1c1"], "dica": "Coloque a torre numa linha que o rei preto não possa atravessar.", "certo": "O rei preto ficou de fora. O seu peão avança com calma."}
+  ]}
+ ]
+}

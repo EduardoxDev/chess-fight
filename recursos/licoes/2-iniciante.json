@@ -1,0 +1,41 @@
+{
+ "nivel": "Iniciante",
+ "resumo": "Não entregar peças, dar os primeiros mates e começar bem a partida.",
+ "licoes": [
+  {"id": "valor", "titulo": "Valor das peças", "passos": [
+   {"fen": "4k3/8/8/8/8/8/P7/RNBQK3 w - - 0 1", "texto": "Para saber se uma troca é boa, os jogadores usam pontos: peão vale 1, cavalo 3, bispo 3, torre 5 e dama 9. O rei não tem preço, porque o jogo acaba sem ele. Trocar é capturar uma peça e perder outra em seguida."},
+   {"fen": "4k3/8/8/1r3n2/8/3B4/8/4K3 w - - 0 1", "texto": "O seu bispo pode capturar a torre ou o cavalo. Escolha a que vale mais.", "criterio": "melhor", "lances": ["d3b5"], "unica": true, "dica": "Torre vale 5, cavalo vale 3.", "certo": "A torre. Dois pontos a mais que o cavalo."}
+  ]},
+  {"id": "peca-pendurada", "titulo": "Não dê peças de graça", "passos": [
+   {"fen": "4k3/8/8/8/4p3/5N2/8/4K3 w - - 0 1", "setas": ["e4f3"], "texto": "Peça pendurada é uma peça que pode ser capturada sem você conseguir capturar nada em troca. O peão preto está atacando o seu cavalo. Leve o cavalo para uma casa segura.", "criterio": "seguro:f3", "dica": "Qualquer casa que nenhuma peça preta ataque.", "certo": "Salvo. Antes de cada lance, pergunte: o que o meu adversário ameaça?"},
+   {"fen": "4k3/8/4p3/3p3n/8/8/8/3QK3 w - - 0 1", "texto": "A sua dama pode capturar o peão ou o cavalo. Um deles está defendido: se você pegar, perde a dama. Capture o que está de graça.", "criterio": "melhor", "lances": ["d1h5"], "unica": true, "dica": "O peão de e6 defende o de d5. Quem defende o cavalo?", "erros": {"d1d5": "Esse peão é defendido pelo peão de e6. Você trocaria a dama por um peão."}, "certo": "Cavalo de graça, e ainda com xeque."}
+  ]},
+  {"id": "de-graca", "titulo": "Ganhe material", "passos": [
+   {"fen": "4k3/8/8/6b1/8/8/8/4K1R1 w - - 0 1", "texto": "Material é o conjunto das peças de cada lado. Uma peça preta está sem proteção. Capture.", "criterio": "melhor", "lances": ["g1g5"], "unica": true, "dica": "Olhe a coluna da sua torre.", "certo": "Uma peça inteira de vantagem. Com cuidado, isso costuma decidir a partida."},
+   {"fen": "4k2r/8/8/8/8/8/1B3PPP/4K3 w - - 0 1", "texto": "Peças de longe também capturam. Procure pela diagonal.", "criterio": "melhor", "lances": ["b2h8"], "unica": true, "dica": "O bispo atravessa o tabuleiro.", "certo": "Torre ganha de ponta a ponta."}
+  ]},
+  {"id": "mate-dama", "titulo": "Mate de dama e rei", "passos": [
+   {"fen": "4k3/8/4K3/8/8/8/8/7Q w - - 0 1", "texto": "Com dama e rei contra o rei sozinho, você sempre consegue dar mate. A ideia: o seu rei fica de frente para o rei preto, e a dama dá xeque pela lateral ou pela fileira do fundo. Dê o mate.", "criterio": "mate:1", "dica": "Ataque a fileira 8.", "certo": "Mate. O seu rei controlava as casas da frente."}
+  ]},
+  {"id": "mate-torre", "titulo": "Mate de torre e rei", "passos": [
+   {"fen": "4k3/8/4K3/8/8/8/8/R7 w - - 0 1", "texto": "Os dois reis estão frente a frente, com uma casa entre eles. Isso tira três casas do rei preto. Dê mate com a torre.", "criterio": "mate:1", "unica": true, "dica": "Xeque na fileira do fundo.", "certo": "Esse é o desenho que você deve buscar em todo final de torre contra rei."},
+   {"fen": "5k2/8/4K3/8/8/8/8/R7 w - - 0 1", "texto": "Agora o rei preto está um passo ao lado. Há um mate em dois lances, e o primeiro não dá xeque: ele tira a coluna g do rei preto, que é obrigado a voltar para a frente do seu.", "criterio": "mate:2", "lances": ["a1g1"], "unica": true, "dica": "Leve a torre para a coluna g.", "certo": "O rei preto só tem uma casa: de frente para o seu.", "resposta": "f8e8"},
+   {"texto": "Agora o mate.", "criterio": "mate:1", "lances": ["g1g8"], "unica": true, "dica": "Xeque na última fileira.", "certo": "Mate de torre e rei."}
+  ]},
+  {"id": "mate-corredor", "titulo": "Mate do corredor", "passos": [
+   {"fen": "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1", "texto": "Quando o rei fica preso atrás dos próprios peões, um xeque na última fileira é mate. É o mate do corredor, um dos mais comuns. Dê o mate.", "criterio": "mate:1", "unica": true, "dica": "A torre vai até o fundo.", "certo": "Mate do corredor. Para não levar um, avance um peão da frente do seu rei na hora certa."}
+  ]},
+  {"id": "mate-pastor", "titulo": "Defenda o mate do pastor", "passos": [
+   {"de": "e4 e5 Bc4 Nc6 Qh5", "setas": ["h5f7", "c4f7"], "texto": "Muitos iniciantes perdem assim. Você joga com as pretas. A dama e o bispo brancos miram a casa f7, e se você não fizer nada leva mate no próximo lance. Defenda.", "criterio": "impede_mate", "dica": "Empurre o peão de g para barrar a dama, ou proteja f7 com a sua dama.", "certo": "Defendido. O lance mais usado é g6, que ainda expulsa a dama."}
+  ]},
+  {"id": "centro", "titulo": "Domine o centro", "passos": [
+   {"fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "casas": ["d4", "e4", "d5", "e5"], "texto": "Abertura é o começo da partida. O primeiro princípio: brigue pelo centro, as quatro casas marcadas. De lá as peças alcançam o tabuleiro todo. Avance um peão central duas casas.", "criterio": "ideia", "lances": ["e2e4", "d2d4"], "dica": "O peão da frente do rei ou o da frente da dama.", "certo": "Esse peão ocupa o centro e abre caminho para as peças."}
+  ]},
+  {"id": "desenvolver", "titulo": "Desenvolva as peças", "passos": [
+   {"de": "e4 e5", "texto": "Segundo princípio: desenvolver, que é tirar os cavalos e bispos da fileira de trás. Desenvolva um cavalo em direção ao centro.", "criterio": "ideia", "lances": ["g1f3", "b1c3"], "dica": "Cavalo na borda ataca poucas casas. Leve para f3 ou c3.", "certo": "Cavalo em jogo. Evite mover a mesma peça duas vezes na abertura sem motivo."}
+  ]},
+  {"id": "rei-seguro", "titulo": "Proteja o rei", "passos": [
+   {"de": "e4 e5 Nf3 Nc6 Bc4 Bc5", "texto": "Terceiro princípio: guarde o rei cedo. O cavalo e o bispo do lado do rei já saíram, então o caminho está livre. Faça o roque.", "criterio": "especial:roque", "unica": true, "dica": "Rei duas casas para a direita.", "certo": "Rei protegido e torre entrando no jogo, tudo num lance só."}
+  ]}
+ ]
+}

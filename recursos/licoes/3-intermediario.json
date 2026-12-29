@@ -1,0 +1,39 @@
+{
+ "nivel": "Intermediário",
+ "resumo": "Os golpes que ganham peças, as aberturas mais jogadas e finais de peão.",
+ "licoes": [
+  {"id": "garfo", "titulo": "Garfo", "passos": [
+   {"fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1", "texto": "Tática é uma sequência curta que ganha algo. O garfo é a mais famosa: uma peça ataca duas ao mesmo tempo, e o adversário só salva uma. Faça um garfo com o cavalo.", "criterio": "melhor", "lances": ["d5c7"], "unica": true, "dica": "Procure uma casa de onde o cavalo veja o rei e a torre.", "certo": "Garfo no rei e na torre. O rei tem de sair, e a torre é sua.", "resposta": "e8d7"},
+   {"texto": "O rei saiu. Recolha o prêmio.", "criterio": "melhor", "lances": ["c7a8"], "unica": true, "dica": "A torre continua atacada.", "certo": "Torre capturada."},
+   {"fen": "4k3/8/8/3n1b2/8/3P4/4P3/4K3 w - - 0 1", "texto": "Até o peão dá garfo. Ataque o cavalo e o bispo com um lance de peão.", "criterio": "melhor", "lances": ["e2e4"], "unica": true, "dica": "O peão ataca as duas casas na diagonal à frente dele.", "certo": "Uma das duas peças pretas está perdida."}
+  ]},
+  {"id": "cravada", "titulo": "Cravada", "passos": [
+   {"fen": "4k3/4q3/8/8/8/8/3K4/R7 w - - 0 1", "texto": "Uma peça está cravada quando não pode sair do lugar sem expor outra mais valiosa atrás dela. Aqui a dama preta está na mesma coluna do rei. Crave a dama com a torre.", "criterio": "melhor", "lances": ["a1e1"], "unica": true, "dica": "Coloque a torre na coluna e.", "certo": "A dama não pode sair da coluna, e o seu rei protege a torre: ela captura a torre e perde a dama, 9 pontos por 5."},
+   {"fen": "4k3/1p6/2n5/1B6/3P4/8/8/4K3 w - - 0 1", "setas": ["b5e8"], "texto": "O cavalo preto está cravado pelo bispo: se ele sair, o rei fica em xeque, o que é proibido. Uma peça cravada não defende bem nem foge. Ataque o cavalo com o peão.", "criterio": "melhor", "lances": ["d4d5"], "unica": true, "dica": "Avance o peão até encostar na diagonal do cavalo.", "certo": "O cavalo não pode fugir: você vai ganhar um cavalo por um peão."}
+  ]},
+  {"id": "espeto", "titulo": "Espeto", "passos": [
+   {"fen": "4q3/8/8/4k3/8/8/8/R5K1 w - - 0 1", "texto": "O espeto é a cravada ao contrário: a peça mais valiosa está na frente, é obrigada a sair, e a de trás fica exposta. Dê um xeque que espete a dama.", "criterio": "melhor", "lances": ["a1e1"], "unica": true, "dica": "Rei e dama estão na mesma coluna.", "certo": "Xeque. Quando o rei sair, a dama cai.", "resposta": "e5d5"},
+   {"texto": "Agora capture a dama.", "criterio": "melhor", "lances": ["e1e8"], "unica": true, "dica": "A coluna e está aberta.", "certo": "Dama ganha com um espeto."}
+  ]},
+  {"id": "descoberto", "titulo": "Ataque descoberto", "passos": [
+   {"fen": "4k3/q7/8/4N3/8/8/8/4R2K w - - 0 1", "setas": ["e1e8"], "texto": "Ataque descoberto: uma peça sai da frente e revela o ataque de outra que estava atrás. Se o que se revela é um xeque, o adversário tem de cuidar do rei e não consegue salvar a outra peça. Mova o cavalo dando xeque descoberto e atacando a dama.", "criterio": "melhor", "lances": ["e5c6"], "unica": true, "dica": "Ache a casa de onde o cavalo ataca a dama em a7.", "certo": "Duas ameaças num lance só: a torre dá xeque e o cavalo ataca a dama."}
+  ]},
+  {"id": "aberturas-e4", "titulo": "Aberturas com e4", "passos": [
+   {"de": "e4 e5 Nf3 Nc6", "texto": "As aberturas mais jogadas têm nome. Na Italiana, o bispo vai para c4 e mira o ponto fraco f7. Jogue a Italiana.", "criterio": "abertura", "lances": ["f1c4"], "dica": "Bispo do rei para c4.", "certo": "Abertura Italiana: simples e muito boa para aprender."},
+   {"de": "e4 e5 Nf3 Nc6", "texto": "Na Ruy Lopez, ou Espanhola, o bispo vai para b5 e pressiona o cavalo que defende o peão de e5. Jogue a Ruy Lopez.", "criterio": "abertura", "lances": ["f1b5"], "dica": "Bispo do rei até b5.", "certo": "Ruy Lopez, uma das aberturas mais antigas ainda em uso."},
+   {"de": "e4", "texto": "Agora você tem as pretas. Na Defesa Siciliana, você responde com o peão de c: briga pelo centro sem copiar as brancas. Jogue a Siciliana.", "criterio": "abertura", "lances": ["c7c5"], "dica": "Peão de c duas casas.", "certo": "Siciliana: a resposta mais combativa contra e4."},
+   {"de": "e4", "texto": "Na Defesa Francesa, as pretas preparam o peão de d com um passo do peão de e. Jogue a Francesa.", "criterio": "abertura", "lances": ["e7e6"], "dica": "Peão de e uma casa.", "certo": "Francesa. No próximo lance vem d5."}
+  ]},
+  {"id": "aberturas-d4", "titulo": "Aberturas com d4", "passos": [
+   {"de": "d4 d5", "texto": "Gambito é oferecer um peão na abertura em troca de outra vantagem. No Gambito da Dama, as brancas oferecem o peão de c. Jogue o Gambito da Dama.", "criterio": "abertura", "lances": ["c2c4"], "dica": "Peão de c duas casas.", "certo": "Gambito da Dama. Se as pretas capturarem, as brancas costumam recuperar o peão."},
+   {"de": "d4", "texto": "Com as pretas, prepare a Índia do Rei ou a Nimzo-Índia: comece desenvolvendo o cavalo do rei.", "criterio": "abertura", "lances": ["g8f6"], "dica": "Cavalo para f6.", "certo": "Esse cavalo controla e4 e deixa várias defesas abertas."}
+  ]},
+  {"id": "quadrado", "titulo": "Regra do quadrado", "passos": [
+   {"fen": "7K/8/8/8/P7/5k2/8/8 b - - 0 1", "casas": ["a4", "e4", "a8", "e8"], "texto": "Final é a fase com poucas peças. Aqui o rei preto precisa alcançar o peão que corre para virar dama. Imagine um quadrado com o lado do tamanho do caminho do peão (os cantos estão marcados). Se o rei entrar no quadrado, alcança. Faça o lance que entra.", "criterio": "tabela", "lances": ["f3e4"], "unica": true, "dica": "Entre na área marcada.", "certo": "Dentro do quadrado. O rei chega a tempo e o jogo empata."}
+  ]},
+  {"id": "oposicao", "titulo": "Oposição", "passos": [
+   {"fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1", "casas": ["e4", "e6"], "texto": "Os reis estão frente a frente, com uma casa no meio. Quem não precisa jogar nessa hora tem a oposição, e empurra o outro rei para o lado. Aqui é a sua vez: passe a vez usando o peão, e a oposição fica sua.", "criterio": "tabela", "lances": ["e2e3"], "erros": {}, "dica": "Um passo curto do peão não muda nada entre os reis.", "certo": "Agora as pretas têm de sair da frente, e o seu rei avança. Outros lances de rei também ganham, mas é este que mostra a oposição."},
+   {"fen": "8/4k3/8/8/4K3/4P3/8/8 b - - 0 1", "texto": "Agora você defende com as pretas. O rei branco vai na frente do peão. Só um lance seu mantém o empate: tome a oposição.", "criterio": "tabela_exata", "lances": ["e7e6"], "unica": true, "dica": "Fique de frente para o rei branco, com uma casa no meio.", "certo": "Oposição. O rei branco não consegue passar, e sem ele o peão não vira dama."}
+  ]}
+ ]
+}
