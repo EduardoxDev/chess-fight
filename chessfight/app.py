@@ -3,19 +3,22 @@
 import ctypes
 import os
 import sys
+import warnings
 
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 
 import pygame
 
-from . import arte, temas
+from . import __version__, arte, temas
 from .ajustes import Ajustes
 from .som import Som
+from .telas.aprender import Aprender, Licao
 from .telas.configuracoes import Configuracoes
 from .telas.desafios import Desafio, Desafios
 from .telas.inicio import Inicio
 from .telas.jogo import Jogo
 from .telas.nova import Nova
+from .telas.novidades import Novidades
 from .telas.partidas import Partidas
 
 TELAS = {
@@ -25,6 +28,9 @@ TELAS = {
     "desafios": Desafios,
     "desafio": Desafio,
     "partidas": Partidas,
+    "aprender": Aprender,
+    "licao": Licao,
+    "novidades": Novidades,
 }
 TRANSICAO = 220  # ms
 JANELA_MINIMA = (900, 600)
@@ -54,7 +60,7 @@ class App:
         self.ajustes = Ajustes.carregar()
         self.som = Som(self.ajustes)
         self.claro = _windows_em_modo_claro()
-        pygame.display.set_caption("Chess Fight")
+        pygame.display.set_caption(f"Chess Fight {__version__}")
         pygame.display.set_icon(self.icone())
         self.abrir_janela()
         self.rodando = True
@@ -70,7 +76,9 @@ class App:
             largura, altura = pygame.display.get_desktop_sizes()[0]
             h = int(min(altura * 0.86, largura * 0.92 / 1.6))
             self.janela = pygame.display.set_mode((int(h * 1.6), h), pygame.RESIZABLE)
-            pygame.Window.from_display_module().minimum_size = JANELA_MINIMA
+            with warnings.catch_warnings():  # o aviso é sobre uma troca futura da API de janela
+                warnings.simplefilter("ignore", DeprecationWarning)
+                pygame.Window.from_display_module().minimum_size = JANELA_MINIMA
 
     def icone(self):
         img = pygame.Surface((256, 256), pygame.SRCALPHA)

@@ -8,7 +8,7 @@
    {"fen": "4k3/8/8/3n1b2/8/3P4/4P3/4K3 w - - 0 1", "texto": "Até o peão dá garfo. Ataque o cavalo e o bispo com um lance de peão.", "criterio": "melhor", "lances": ["e2e4"], "unica": true, "dica": "O peão ataca as duas casas na diagonal à frente dele.", "certo": "Uma das duas peças pretas está perdida."}
   ]},
   {"id": "cravada", "titulo": "Cravada", "passos": [
-   {"fen": "4k3/4q3/8/8/8/8/3K4/R7 w - - 0 1", "texto": "Uma peça está cravada quando não pode sair do lugar sem expor outra mais valiosa atrás dela. Aqui a dama preta está na mesma coluna do rei. Crave a dama com a torre.", "criterio": "melhor", "lances": ["a1e1"], "unica": true, "dica": "Coloque a torre na coluna e.", "certo": "A dama não pode sair da coluna, e o seu rei protege a torre: ela captura a torre e perde a dama, 9 pontos por 5."},
+   {"fen": "4k3/4q3/8/8/8/8/3K4/R7 w - - 0 1", "texto": "Uma peça está cravada quando não pode sair do lugar sem expor outra mais valiosa atrás dela. Aqui a dama preta está na mesma coluna do rei. Crave a dama com a torre.", "criterio": "melhor", "lances": ["a1e1"], "unica": true, "dica": "Coloque a torre na coluna e.", "certo": "A dama não pode sair da coluna. Se ela capturar a torre, o seu rei captura a dama: você dá 5 pontos e ganha 9."},
    {"fen": "4k3/1p6/2n5/1B6/3P4/8/8/4K3 w - - 0 1", "setas": ["b5e8"], "texto": "O cavalo preto está cravado pelo bispo: se ele sair, o rei fica em xeque, o que é proibido. Uma peça cravada não defende bem nem foge. Ataque o cavalo com o peão.", "criterio": "melhor", "lances": ["d4d5"], "unica": true, "dica": "Avance o peão até encostar na diagonal do cavalo.", "certo": "O cavalo não pode fugir: você vai ganhar um cavalo por um peão."}
   ]},
   {"id": "espeto", "titulo": "Espeto", "passos": [

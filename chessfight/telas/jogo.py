@@ -6,11 +6,9 @@ import chess
 import pygame
 
 from .. import motor, temas, texto, visao
-from ..partida import destino
+from ..partida import destino, em_perigo
 from .base import ACENTO, ACENTO_CLARO
 from .interacao import ComTabuleiro
-
-PROMOCOES = [chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT]
 
 
 class Jogo(ComTabuleiro):
@@ -27,6 +25,7 @@ class Jogo(ComTabuleiro):
         self.resposta = None
         self.dica = None
         self.aviso = "", 0
+        self.volume_anterior = app.ajustes.volume or 2
         self.limpar()
 
     def limpar(self):
@@ -149,6 +148,14 @@ class Jogo(ComTabuleiro):
         self.p.desistir()
         self.limpar()
 
+    def alternar_som(self):
+        if self.ajustes.volume:
+            self.volume_anterior, self.ajustes.volume = self.ajustes.volume, 0
+        else:
+            self.ajustes.volume = self.volume_anterior
+            self.app.som.tocar()
+        self.ajustes.salvar()
+
     def trocar_visao(self):
         self.ajustes.visao = 1 - self.ajustes.visao
 
@@ -203,6 +210,9 @@ class Jogo(ComTabuleiro):
         self.jogador(not baixo, 12)  # depois do tabuleiro, para a sombra não cobrir
         self.jogador(baixo, 742)
         self.pecas_em_jogo(t)
+        if self.ajustes.avisar_perigo and self.pode_mexer():
+            for casa in em_perigo(t):
+                v.seta(self.sup, casa, casa, (214, 72, 48))
         for de, para in self.marcas:
             v.seta(self.sup, de, para)
         if self.dica and self.vendo is None:
@@ -212,7 +222,7 @@ class Jogo(ComTabuleiro):
         if p.fim() and not self.animacao and self.vendo is None:
             self.faixa_final()
         if self.promovendo:
-            self.escolher_promocao()
+            self.escolher_promocao(p.t.turn, lambda tipo: self.jogar(chess.Move(*self.promovendo, promotion=tipo)))
 
     def barra(self, t, baixo):
         """Quem está melhor na posição, segundo o computador."""
@@ -276,6 +286,8 @@ class Jogo(ComTabuleiro):
         p, x = self.p, 778
         fim = p.fim()
         self.link("Menu", x, 24, self.sair_para_menu, 18)
+        rotulo_som = "Desligar som" if self.ajustes.volume else "Ligar som"
+        self.link(rotulo_som, 1060, 24, self.alternar_som, 18, ancora="topright")
         self.link("Configurações", 1226, 24, lambda: self.app.ir("configuracoes", voltar=self), 18, ancora="topright")
 
         if fim:
@@ -348,26 +360,6 @@ class Jogo(ComTabuleiro):
         )
         texto.escrever(self.sup, detalhe, int(s * 0.3), (214, 193, 156), center=(r.centerx, r.y + s * 1.5))
 
-    def escolher_promocao(self):
-        v, s = self.visao, self.visao.s
-        self.areas = []  # só as quatro opções respondem
-        veu = pygame.Surface(v.area.size, pygame.SRCALPHA)
-        veu.fill((15, 10, 6, 165))
-        self.sup.blit(veu, v.area)
-        self.opcoes_promocao = []
-        for i, tipo in enumerate(PROMOCOES):
-            r = pygame.Rect(v.area.centerx - 2 * s + i * s, v.area.centery - s // 2, s, s)
-            pygame.draw.rect(self.sup, (226, 197, 150), r.inflate(-4, -4), border_radius=s // 10)
-            self.peca_solta(
-                self.ajustes.pecas,
-                chess.Piece(tipo, self.p.t.turn).symbol(),
-                (r.x - self.x0) / self.u,
-                (r.y - self.y0) / self.u,
-                s / self.u,
-            )
-            self.opcoes_promocao.append((r, tipo))
-            self.clicavel(r, lambda tipo=tipo: self.jogar(chess.Move(*self.promovendo, promotion=tipo)))
-
     # ---------- entrada ----------
     def apertou(self, ponto):
         if self.promovendo:
@@ -409,6 +401,7 @@ class Jogo(ComTabuleiro):
                 pygame.K_END: lambda: self.ver(len(self.p.notas)),
                 pygame.K_ESCAPE: self.limpar if self.promovendo else self.sair_para_menu,
                 pygame.K_h: self.pedir_dica,
+                pygame.K_m: self.alternar_som,
                 pygame.K_z: self.desfazer,
                 pygame.K_f: lambda: setattr(self, "virado", not self.virado),
             }

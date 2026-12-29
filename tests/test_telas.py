@@ -19,7 +19,9 @@ def test_clicar_no_centro_de_cada_casa_devolve_a_propria_casa(mesa, classe, inve
     assert v.casa_em((0, 0)) is None
 
 
-@pytest.mark.parametrize("nome", ["inicio", "nova", "configuracoes", "desafios", "desafio", "partidas"])
+@pytest.mark.parametrize(
+    "nome", ["inicio", "nova", "configuracoes", "desafios", "desafio", "partidas", "aprender", "licao", "novidades"]
+)
 def test_toda_tela_desenha_em_varios_tamanhos(mesa, nome):
     mesa.app.ir(nome)
     for tamanho in [(900, 600), (1280, 800), (1920, 1080), (800, 900)]:
@@ -94,7 +96,7 @@ def test_assistir_partida_ate_o_fim_e_ver_as_suas(mesa):
 def test_menu_pelo_teclado(mesa):
     for tecla in (pygame.K_DOWN, pygame.K_RETURN):
         mesa.tela.evento(pygame.event.Event(pygame.KEYDOWN, key=tecla))
-    assert type(mesa.tela).__name__ == "Desafios"
+    assert type(mesa.tela).__name__ == "Aprender"
 
 
 def test_partida_salva_aparece_no_menu(mesa):

@@ -1,0 +1,13 @@
+# Informações que o Windows mostra em Propriedades > Detalhes do ChessFight.exe
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(1, 0, 1, 0), prodvers=(1, 0, 1, 0)),
+  kids=[
+    StringFileInfo([StringTable('041604b0', [
+      StringStruct('FileDescription', 'Chess Fight'),
+      StringStruct('FileVersion', '1.0.1'),
+      StringStruct('ProductName', 'Chess Fight'),
+      StringStruct('ProductVersion', '1.0.1'),
+      StringStruct('OriginalFilename', 'ChessFight.exe')])]),
+    VarFileInfo([VarStruct('Translation', [1046, 1200])])
+  ]
+)

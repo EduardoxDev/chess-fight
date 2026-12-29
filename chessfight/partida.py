@@ -27,6 +27,21 @@ def destino_do_ultimo(t):
     return destino(antes, antes.pop())
 
 
+def em_perigo(t):
+    """Peças de quem vai jogar que o adversário ganha: sem defesa, ou atacadas por peça que vale menos."""
+    cor, casas = t.turn, []
+    for casa, p in t.piece_map().items():
+        if p.color != cor or p.piece_type == chess.KING:
+            continue
+        atacantes = [c for c in t.attackers(not cor, casa) if not t.is_pinned(not cor, c) or casa in t.pin(not cor, c)]
+        if not atacantes:
+            continue
+        menor = min(VALOR[t.piece_type_at(c)] or 100 for c in atacantes)
+        if not t.is_attacked_by(cor, casa) or menor < VALOR[p.piece_type]:
+            casas.append(casa)
+    return casas
+
+
 class Partida:
     def __init__(
         self, contra_computador=True, nivel=2, humano=chess.WHITE, relogio=0, nomes=("", ""), fen=None, chess960=False

@@ -89,7 +89,10 @@ def test_capturas_nao_passam_por_cima_do_relogio(mesa):
     mesa.tela.p.capturadas = lambda cor, lance: [chess.Piece.from_symbol(s) for s in brancas] if cor else []
     faixas = []
     original = mesa.tela.peca_solta
-    mesa.tela.peca_solta = lambda estilo, simbolo, x, y, tam: (faixas.append(x + tam), original(estilo, simbolo, x, y, tam))
+    mesa.tela.peca_solta = lambda estilo, simbolo, x, y, tam: (
+        faixas.append(x + tam),
+        original(estilo, simbolo, x, y, tam),
+    )
     mesa.desenhar()
     assert max(faixas) + 40 <= 596  # sobra lugar para o "+39" antes do relógio
 

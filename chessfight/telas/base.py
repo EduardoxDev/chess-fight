@@ -45,6 +45,26 @@ class Tela:
             self.sup, escrito, self.px(tamanho), cor or self.cor.texto, forte, titulo, **{ancora: ponto}
         )
 
+    def paragrafo(self, escrito, x, y, largura, tamanho=19, cor=None, forte=False, entrelinha=1.5, medir=False):
+        """Texto corrido que quebra a linha. Devolve o y depois da última linha; `medir` só calcula."""
+        f = texto.fonte(self.px(tamanho), forte)
+        maximo = self.px(largura)
+        for trecho in escrito.split("\n"):
+            linha = ""
+            for palavra in trecho.split():
+                tentativa = f"{linha} {palavra}".strip()
+                if linha and f.size(tentativa)[0] > maximo:
+                    if not medir:
+                        self.escrever(linha, x, y, tamanho, cor, forte)
+                    y += tamanho * entrelinha
+                    linha = palavra
+                else:
+                    linha = tentativa
+            if not medir:
+                self.escrever(linha, x, y, tamanho, cor, forte)
+            y += tamanho * entrelinha
+        return y
+
     def linha(self, x, y, largura):
         r = self.ret(x, y, largura, 1)
         pygame.draw.line(self.sup, self.cor.linha, r.topleft, (r.right, r.y))

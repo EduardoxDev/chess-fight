@@ -34,6 +34,7 @@ class Ajustes:
     fundo: str = "automatico"
     coordenadas: bool = True
     mostrar_jogadas: bool = True
+    avisar_perigo: bool = False
     destacar_ultimo: bool = True
     animacao: int = 2  # 0 desligada, 1 rápida, 2 normal, 3 lenta
     dama_automatica: bool = False
@@ -53,6 +54,7 @@ class Ajustes:
     nome_brancas: str = ""
     nome_pretas: str = ""
     variante: int = 0  # 0 clássico, 1 Xadrez960
+    versao_vista: str = ""  # última versão cujas novidades a pessoa abriu
     resolvidos: list = field(default_factory=list)  # desafios já feitos
     placar: dict = field(default_factory=dict)  # nível -> [vitórias, derrotas, empates]
 

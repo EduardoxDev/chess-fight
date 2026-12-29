@@ -3,11 +3,13 @@
 import chess
 import pygame
 
+from .. import arte
 from ..partida import destino_do_ultimo
 from ..visao import OURO
 from .base import Tela
 
 DURACAO = [0, 140, 230, 420]  # ms, por velocidade de animação
+PROMOCOES = [chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT]
 
 
 class ComTabuleiro(Tela):
@@ -66,6 +68,21 @@ class ComTabuleiro(Tela):
             v.peca_andando(self.sup, t.piece_at(para).symbol(), jogada.from_square, para, avanco)
         if self.arrastando and self.escolhida is not None:
             v.peca_no_ponto(self.sup, t.piece_at(self.escolhida).symbol(), self.mouse)
+
+    def escolher_promocao(self, cor, ao_escolher):
+        """Véu sobre o tabuleiro com as quatro peças; só elas respondem ao clique."""
+        v, s = self.visao, self.visao.s
+        self.areas = []
+        veu = pygame.Surface(v.area.size, pygame.SRCALPHA)
+        veu.fill((15, 10, 6, 165))
+        self.sup.blit(veu, v.area)
+        self.opcoes_promocao = []
+        for i, tipo in enumerate(PROMOCOES):
+            r = pygame.Rect(v.area.centerx - 2 * s + i * s, v.area.centery - s // 2, s, s)
+            pygame.draw.rect(self.sup, (226, 197, 150), r.inflate(-4, -4), border_radius=s // 10)
+            self.sup.blit(arte.peca(self.ajustes.pecas, chess.Piece(tipo, cor).symbol(), s), r)
+            self.opcoes_promocao.append((r, tipo))
+            self.clicavel(r, lambda tipo=tipo: ao_escolher(tipo))
 
     def apertou_casa(self, casa):
         if not self.pode_mexer():

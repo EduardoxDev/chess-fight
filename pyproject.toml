@@ -1,6 +1,6 @@
 [project]
 name = "chess-fight"
-version = "1.0.0"
+version = "1.0.1"
 description = "Jogo de xadrez em Python com tabuleiro em perspectiva, desafios e temas"
 readme = "README.md"
 license = "GPL-3.0-or-later"

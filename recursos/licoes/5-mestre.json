@@ -12,8 +12,8 @@
    {"partida": "opera", "lance": 24, "texto": "Agora uma torre por um cavalo. O cavalo de d7 está cravado e é o que segura a posição das pretas. O que Morphy jogou?", "dica": "Capture a peça cravada.", "certo": "A outra torre entra em seguida no mesmo lugar, e as pretas não conseguem se soltar."}
   ]},
   {"id": "profilaxia", "titulo": "Profilaxia", "passos": [
-   {"fen": "4r1k1/5ppp/8/8/8/8/R4PPP/6K1 w - - 0 1", "setas": ["e8e1"], "texto": "Profilaxia é prevenir: antes de perguntar o que você quer, pergunte o que o adversário quer, e tire isso dele. As pretas ameaçam mate no corredor com a torre. Previna.", "criterio": "impede_mate", "dica": "Dê uma saída ao rei, ou vigie a casa e1.", "certo": "Ameaça desfeita antes de existir. Muitos abrem a saída com h3."},
-   {"fen": "4k3/8/8/8/1n6/8/8/R3K3 w - - 0 1", "casas": ["c2"], "setas": ["b4c2"], "texto": "As pretas querem pular o cavalo em c2 e atacar o rei e a torre juntos. Proteja a casa c2 antes.", "criterio": "cobre:c2", "dica": "Traga o rei ou a torre para vigiar c2.", "certo": "O garfo deixou de existir."}
+   {"fen": "4r1k1/5ppp/8/8/8/8/R4PPP/6K1 w - - 0 1", "setas": ["e8e1"], "ameaca": true, "texto": "Profilaxia é prevenir: antes de perguntar o que você quer, pergunte o que o adversário quer, e tire isso dele. As pretas ameaçam mate no corredor com a torre. Previna.", "criterio": "impede_mate", "dica": "Dê uma saída ao rei, ou vigie a casa e1.", "certo": "Ameaça desfeita antes de existir. Muitos abrem a saída com h3."},
+   {"fen": "4k3/8/8/8/1n6/8/8/R3K3 w - - 0 1", "casas": ["c2"], "setas": ["b4c2"], "ameaca": true, "texto": "As pretas querem pular o cavalo em c2 e atacar o rei e a torre juntos. Proteja a casa c2 antes.", "criterio": "cobre:c2", "dica": "Traga o rei ou a torre para vigiar c2.", "certo": "O garfo deixou de existir."}
   ]},
   {"id": "lucena", "titulo": "Posição de Lucena", "passos": [
    {"fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1", "texto": "A posição de Lucena é o final de torre mais famoso para quem tem o peão. O seu peão está a um passo, mas o rei está na frente dele. Primeiro, afaste o rei preto com um xeque.", "criterio": "tabela", "lances": ["c1d1"], "dica": "Xeque pela coluna d.", "certo": "O rei preto se afasta uma coluna.", "resposta": "d7e7"},
@@ -42,7 +42,7 @@
   {"id": "partida-do-seculo", "titulo": "A partida do século", "passos": [
    {"partida": "seculo", "lance": 21, "texto": "Bobby Fischer, aos 13 anos, joga com as pretas. A dama branca está em c5 e o rei branco ainda não fez roque. Que salto de cavalo começou tudo?", "dica": "O cavalo vai para a borda.", "certo": "Ca4! Se o cavalo de c3 capturar, o outro cavalo preto toma o peão de e4."},
    {"partida": "seculo", "lance": 33, "texto": "A dama de Fischer está atacada. Em vez de salvá-la, ele desenvolveu uma peça. Qual?", "dica": "O bispo de g4.", "certo": "Be6!! Entrega a dama e ganha um exército: torre, dois bispos e peão."},
-   {"partida": "seculo", "lance": 81, "texto": "Quarenta lances depois, o rei branco está sozinho. Dê o mate que terminou a partida.", "dica": "A torre vai para a segunda fileira.", "certo": "Tc2 mate."}
+   {"partida": "seculo", "lance": 81, "texto": "Mais de vinte lances depois, o rei branco está sozinho. Dê o mate que terminou a partida.", "dica": "A torre vai para a segunda fileira.", "certo": "Tc2 mate."}
   ]},
   {"id": "kasparov", "titulo": "Kasparov contra Topalov", "passos": [
    {"partida": "kasparov", "lance": 46, "texto": "Uma das combinações mais profundas já jogadas. Kasparov, com as brancas, entrega uma torre para arrastar o rei preto pelo tabuleiro. Como começou?", "dica": "A torre captura o peão de d4.", "certo": "Txd4!! O começo de uma sequência calculada muitos lances à frente."},

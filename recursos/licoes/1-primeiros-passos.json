@@ -3,7 +3,8 @@
  "resumo": "Para quem nunca viu um tabuleiro.",
  "licoes": [
   {"id": "tabuleiro", "titulo": "O tabuleiro", "passos": [
-   {"fen": "4k3/8/8/8/8/8/8/3RK3 w - - 0 1", "casas": ["a1", "h8"], "texto": "O tabuleiro tem 64 quadrados. Cada quadrado se chama casa. As colunas, de cima para baixo, têm letras de a até h. As fileiras, de lado a lado, têm números de 1 até 8. São dois jogadores: um com as peças claras (as brancas) e outro com as escuras (as pretas). As brancas começam, e cada vez que alguém move uma peça isso se chama lance."},
+   {"fen": "4k3/8/8/8/8/8/8/3RK3 w - - 0 1", "casas": ["h1", "a8"], "texto": "O tabuleiro tem 64 quadrados, metade claros e metade escuros. Cada quadrado se chama casa. Na hora de montar, cada jogador fica com uma casa clara no canto da sua direita, como as duas marcadas."},
+   {"texto": "As linhas em pé se chamam colunas e têm letras, de a até h. As linhas deitadas se chamam fileiras e têm números, de 1 até 8. São dois jogadores: um com as peças claras (as brancas) e outro com as escuras (as pretas). As brancas começam, e cada vez que alguém move uma peça isso se chama lance."},
    {"texto": "O nome de uma casa é a letra da coluna mais o número da fileira. Leve a torre (a peça com forma de castelo) até a casa marcada, a d5: coluna d, fileira 5. Clique na torre e depois na casa, ou arraste.", "casas": ["d5"], "criterio": "vai:d5", "unica": true, "dica": "Conte as letras embaixo até o d e suba até o número 5.", "certo": "Isso. Essa é a casa d5."}
   ]},
   {"id": "torre", "titulo": "A torre", "passos": [
@@ -19,7 +20,7 @@
   ]},
   {"id": "rei", "titulo": "O rei", "passos": [
    {"fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1", "texto": "O rei é a peça mais importante: se ele for preso sem saída, o jogo acaba. Ele anda só uma casa de cada vez, em qualquer direção. Mova o seu rei.", "criterio": "peca:e1", "dica": "Qualquer casa encostada nele serve.", "certo": "Muito bem. Uma casa por vez."},
-   {"fen": "4k3/8/8/8/8/8/r7/4K3 w - - 0 1", "setas": ["a2h2"], "texto": "O rei nunca pode entrar numa casa que o adversário ataca, ou seja, uma casa onde uma peça inimiga poderia capturar. A torre preta ataca a fileira 2 inteira. Mova o rei para uma casa permitida.", "criterio": "peca:e1", "dica": "Fique na fileira 1.", "certo": "Certo. Ficou fora do alcance da torre."}
+   {"fen": "4k3/8/8/8/8/8/r7/4K3 w - - 0 1", "setas": ["a2h2"], "ameaca": true, "texto": "O rei nunca pode entrar numa casa que o adversário ataca, ou seja, uma casa onde uma peça inimiga poderia capturar. A torre preta ataca a fileira 2 inteira. Mova o rei para uma casa permitida.", "criterio": "peca:e1", "dica": "Fique na fileira 1.", "certo": "Certo. Ficou fora do alcance da torre."}
   ]},
   {"id": "cavalo", "titulo": "O cavalo", "passos": [
    {"fen": "4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", "setas": ["b1a3", "b1c3", "b1d2"], "texto": "O cavalo anda em forma de L: duas casas numa direção e uma para o lado. Leve o cavalo até a casa marcada.", "casas": ["c3"], "criterio": "vai:c3", "unica": true, "dica": "Duas casas para cima e uma para a direita.", "certo": "Isso é o L do cavalo."},
@@ -50,7 +51,7 @@
   {"id": "roque", "titulo": "O roque", "passos": [
    {"fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1", "texto": "O roque é um lance especial que protege o rei: ele anda duas casas na direção de uma torre, e a torre pula para o outro lado dele. Faça o roque curto, para o lado mais próximo: clique no rei e depois em g1.", "casas": ["g1"], "criterio": "especial:roque", "unica": true, "dica": "O rei vai duas casas para a direita.", "certo": "Roque curto. Na anotação do xadrez isso se escreve O-O."},
    {"fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1", "texto": "Agora o roque longo, para o outro lado: clique no rei e depois em c1.", "casas": ["c1"], "criterio": "especial:roque_longo", "unica": true, "dica": "O rei vai duas casas para a esquerda.", "certo": "Roque longo, O-O-O."},
-   {"fen": "4kr2/8/8/8/8/8/8/R3K2R w KQ - 0 1", "setas": ["f8f1"], "texto": "O roque é proibido se o rei ou a torre já se mexeram, se há peças no caminho, se o rei está em xeque ou se ele passa por uma casa atacada. Aqui a torre preta ataca f1, então o roque curto não pode. Faça o único roque permitido.", "criterio": "especial:roque_longo", "unica": true, "dica": "Olhe para o outro lado.", "certo": "Isso. O lado atacado estava proibido."}
+   {"fen": "4kr2/8/8/8/8/8/8/R3K2R w KQ - 0 1", "setas": ["f8f1"], "ameaca": true, "texto": "O roque é proibido se o rei ou a torre já se mexeram, se há peças no caminho, se o rei está em xeque ou se ele passa por uma casa atacada. Aqui a torre preta ataca f1, então o roque curto não pode. Faça o único roque permitido.", "criterio": "especial:roque_longo", "unica": true, "dica": "Olhe para o outro lado.", "certo": "Isso. O lado atacado estava proibido."}
   ]},
   {"id": "en-passant", "titulo": "En passant", "passos": [
    {"fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "setas": ["d7d5"], "texto": "En passant quer dizer \"de passagem\", em francês. O peão preto acabou de andar duas casas e parou ao lado do seu. Só neste lance, você pode capturá-lo como se ele tivesse andado uma casa só. Faça a captura: vá para a casa marcada.", "casas": ["d6"], "criterio": "especial:en_passant", "unica": true, "dica": "O seu peão vai na diagonal, para d6.", "certo": "Capturado de passagem. Se você esperasse um lance, o direito acabava."}

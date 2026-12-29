@@ -3,11 +3,11 @@
 import chess
 import pygame
 
-from .. import arte
+from .. import __version__, arte
 from ..classicas import CLASSICAS
 from ..partida import Partida
 from ..visao import VisaoPerspectiva
-from .base import Tela
+from .base import ACENTO_CLARO, Tela
 
 
 class Inicio(Tela):
@@ -23,8 +23,10 @@ class Inicio(Tela):
             self.itens.append(("Continuar", lambda: app.jogar(salva)))
         self.itens += [
             ("Nova partida", lambda: app.ir("nova")),
+            ("Aprender", lambda: app.ir("aprender")),
             ("Desafios", lambda: app.ir("desafios")),
             ("Partidas", lambda: app.ir("partidas")),
+            ("Novidades", lambda: app.ir("novidades")),
             ("Configurações", lambda: app.ir("configuracoes")),
             ("Sair", app.sair),
         ]
@@ -71,7 +73,8 @@ class Inicio(Tela):
     def menu(self):
         x = 68
         self.escrever("Chess Fight", x, 96, 62, titulo=True)
-        passo = 58
+        self.escrever(f"Versão {__version__}", x + 4, 178, 16, self.cor.fraco)
+        passo = 52
         mexeu = self.mouse != self.ultimo_mouse
         self.ultimo_mouse = self.mouse
         for i, (nome, acao) in enumerate(self.itens):
@@ -85,18 +88,21 @@ class Inicio(Tela):
                 self.sup.blit(
                     arte.peca(self.ajustes.pecas, "N", tam), (self.x0 + self.px(x - 6), area.centery - tam // 2)
                 )
-            self.escrever(
-                nome, x + 56, y + 24, 28, self.cor.texto if escolhido else self.cor.fraco, titulo=True, ancora="midleft"
+            r = self.escrever(
+                nome, x + 56, y + 23, 28, self.cor.texto if escolhido else self.cor.fraco, titulo=True, ancora="midleft"
             )
+            if nome == "Novidades" and self.ajustes.versao_vista != __version__:
+                # há novidades que a pessoa ainda não abriu
+                pygame.draw.circle(self.sup, ACENTO_CLARO, (r.right + self.px(14), r.centery), max(3, self.px(5)))
 
         vitorias, derrotas, empates = (sum(v[i] for v in self.ajustes.placar.values()) for i in range(3))
         if vitorias + derrotas + empates:
             self.escrever(
-                f"{vitorias} vitórias   {derrotas} derrotas   {empates} empates", x + 4, 710, 17, self.cor.fraco
+                f"{vitorias} vitórias   {derrotas} derrotas   {empates} empates", x + 4, 712, 17, self.cor.fraco
             )
         feitos = len(self.ajustes.resolvidos)
         if feitos:
-            self.escrever(f"{feitos} de 24 desafios resolvidos", x + 4, 736, 17, self.cor.fraco)
+            self.escrever(f"{feitos} de 24 desafios resolvidos", x + 4, 738, 17, self.cor.fraco)
 
     def evento(self, e):
         if e.type == pygame.KEYDOWN and e.key in (pygame.K_UP, pygame.K_DOWN):

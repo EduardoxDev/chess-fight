@@ -15,10 +15,10 @@ EXEMPLO = "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5
 
 
 class Configuracoes(Tela):
-    def __init__(self, app, voltar=None):
+    def __init__(self, app, voltar=None, aba=0):
         super().__init__(app)
         self.voltar = voltar
-        self.aba = 0
+        self.aba = aba
         self.visao = Visao(app.ajustes)
         self.exemplo = chess.Board(EXEMPLO)
         self.miniaturas = {}
@@ -227,6 +227,7 @@ class Configuracoes(Tela):
         self.sim_nao("Promover sempre a dama", "dama_automatica", 394)
         self.sim_nao("A dois, virar a cada lance", "virar_a_dois", 460)
         self.sim_nao("Confirmar desistência", "confirmar_desistencia", 526)
+        self.sim_nao("Avisar peça em perigo", "avisar_perigo", 724)
 
     def aba_som(self):
         self.linha_de_opcao("Volume", "volume", [0, 1, 2, 3], ["Mudo", "Baixo", "Médio", "Alto"], 130)
@@ -237,6 +238,7 @@ class Configuracoes(Tela):
             ("Setas", "rever os lances"),
             ("H", "dica"),
             ("Z", "desfazer"),
+            ("M", "ligar e desligar o som"),
             ("F", "virar o tabuleiro"),
             ("Esc", "voltar ao menu"),
             ("Botão direito", "desenhar setas"),
