@@ -12,6 +12,8 @@ from .interacao import ComTabuleiro
 
 
 class Jogo(ComTabuleiro):
+    linhas_de_lances = 11
+
     def __init__(self, app, partida):
         super().__init__(app)
         self.p = partida
@@ -79,6 +81,10 @@ class Jogo(ComTabuleiro):
         else:
             self.jogar(jogadas[-1] if not jogadas[0].promotion else chess.Move(origem, alvo, chess.QUEEN), animar)
         return True
+
+    def virar_sozinho(self):
+        """A dois no mesmo computador, o tabuleiro gira para quem joga (se a pessoa pedir)."""
+        return not self.p.contra_computador and self.ajustes.virar_a_dois
 
     def ajuda_permitida(self):
         """Valendo pontos não há dica, desfazer, barra de vantagem nem aviso de perigo."""
@@ -222,7 +228,7 @@ class Jogo(ComTabuleiro):
             self.visao = visao.criar(self.ajustes)
         v = self.visao
         v.invertido = self.virado
-        if not p.contra_computador and self.ajustes.virar_a_dois and not self.animacao:
+        if self.virar_sozinho() and not self.animacao:
             v.invertido = self.virado != (p.t.turn == chess.BLACK)
         v.encaixar(self.ret(34 if self.ajustes.barra_vantagem else 24, 62, 728, 676))
         self.painel()
@@ -382,7 +388,7 @@ class Jogo(ComTabuleiro):
             self.escrever("Clique ou arraste uma peça", x, y, 18, self.cor.fraco)
             self.escrever("Botão direito desenha setas", x, y + 30, 18, self.cor.fraco)
             return
-        cabem, visto = 11, self.lance_visto()
+        cabem, visto = self.linhas_de_lances, self.lance_visto()
         primeiro = max(0, min((visto - 1) // 2 - cabem + 1, len(pares) - cabem))
         for linha, par in enumerate(pares[primeiro : primeiro + cabem]):
             n, ly = primeiro + linha, y + linha * 32

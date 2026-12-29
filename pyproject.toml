@@ -1,11 +1,11 @@
 [project]
 name = "chess-fight"
-version = "1.0.1"
+version = "1.1.0"
 description = "Jogo de xadrez em Python com tabuleiro em perspectiva, desafios e temas"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 requires-python = ">=3.10"
-dependencies = ["pygame-ce>=2.5.2", "chess>=1.11,<3"]
+dependencies = ["pygame-ce>=2.5.2", "chess>=1.11,<3", "websockets>=15"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

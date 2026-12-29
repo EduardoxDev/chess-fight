@@ -3,7 +3,7 @@
 # Chess Fight
 
 Xadrez para Windows escrito em Python: tabuleiro em 2D ou em perspectiva, adversário próprio, lições no tabuleiro,
-desafios de mate e temas configuráveis
+partidas online por código, desafios de mate e temas configuráveis
 
 [![Testes](https://github.com/EduardoxDev/chess-fight/actions/workflows/testes.yml/badge.svg)](https://github.com/EduardoxDev/chess-fight/actions/workflows/testes.yml)
 [![Versão](https://img.shields.io/github/v/release/EduardoxDev/chess-fight?label=vers%C3%A3o)](https://github.com/EduardoxDev/chess-fight/releases/latest)
@@ -24,6 +24,7 @@ Português · [English](README.en.md)
 - [Recursos](#recursos)
 - [Telas](#telas)
 - [Controles](#controles)
+- [Jogar online](#jogar-online)
 - [Rodar pelo código](#rodar-pelo-código)
 - [Arquitetura](#arquitetura)
 - [O computador](#o-computador)
@@ -42,6 +43,7 @@ e abra. É um arquivo só, sem instalador.
 | | |
 |---|---|
 | **Modos** | Contra o computador em 5 níveis, ou duas pessoas no mesmo computador |
+| **Online** | Sala com código para jogar com um amigo em outra casa, sem conta |
 | **Variantes** | Clássico e Xadrez960 |
 | **Regras** | Roque, en passant, promoção, afogamento, repetição, 50 lances e material insuficiente |
 | **Relógio** | De 1 a 30 minutos, com ou sem acréscimo |
@@ -52,6 +54,18 @@ e abra. É um arquivo só, sem instalador.
 | **Desafios** | 12 mates em 1 e 12 mates em 2, cada um com solução única verificada por teste |
 | **Partidas** | 3 clássicas para assistir, histórico das suas e exportação em PGN |
 | **Visual** | 12 tabuleiros, 11 molduras, 10 estilos de peça, 7 fundos e 8 conjuntos prontos |
+
+## Jogar online
+
+No menu, **Jogar online**: um cria a sala e dita o código, o outro digita. Quem cai ou fecha o jogo tem 3 minutos
+para voltar. Não há conta, senha nem bate-papo, e a partida não mexe no rank. Se ninguém fizer o primeiro lance em 5 minutos, a partida é
+cancelada, sem vencedor.
+
+A internet só é usada nessa tela. O servidor guarda o nome digitado e a partida enquanto a sala existe, tudo na
+memória; o endereço de quem conecta serve só para os limites de abuso e é esquecido em até 10 minutos depois.
+
+O endereço do servidor fica em [`recursos/servidor.json`](recursos/servidor.json). Vazio, o jogo avisa que o online
+ainda não está disponível. Como pôr um servidor no ar: [servidor/README.md](servidor/README.md).
 
 ## Telas
 
@@ -127,6 +141,7 @@ flowchart LR
 ```
 chessfight/     o jogo
 recursos/       peças em SVG, desafios, lições e novidades
+servidor/       servidor das partidas online
 tests/          testes automáticos
 ferramentas/    geradores de desafios, capturas e animação
 docs/           imagens

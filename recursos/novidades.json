@@ -1,6 +1,25 @@
 {
  "versoes": [
   {
+   "versao": "1.1.0",
+   "data": "2026-12-29",
+   "resumo": "Agora dá para jogar pela internet, cada um na sua casa: um cria a sala, o outro digita o código.",
+   "destaques": [
+    {"imagem": "online.png", "titulo": "Sala com código", "texto": "Seis letras e números fáceis de ditar. Sem conta, sem senha e sem e-mail.", "abrir": "online"},
+    {"imagem": "online-partida.png", "titulo": "Se cair, dá para voltar", "texto": "Quem perde a internet ou fecha o jogo tem 3 minutos para voltar à mesma partida.", "abrir": "online"}
+   ],
+   "novo": [
+    "Jogar online, no menu: criar uma sala ou entrar com o código de um amigo.",
+    "Quem cria escolhe o relógio, a cor (ou sorteio) e xadrez clássico ou Xadrez960.",
+    "Durante a partida dá para desistir, propor empate e pedir revanche, com as cores trocadas.",
+    "Aviso na tela quando o outro cai ou volta. Quem não volta em 3 minutos perde por abandono; o relógio continua correndo.",
+    "Se ninguém fizer o primeiro lance em 5 minutos, a partida é cancelada, sem vencedor.",
+    "A partida online entra no histórico e pode ser revista e salva em PGN. Ela não mexe no seu rank nem no placar.",
+    "Online não tem dica, desfazer nem barra de vantagem, e não há bate-papo.",
+    "A internet só é usada quando você abre Jogar online. O resto do jogo continua funcionando sem ela."
+   ]
+  },
+  {
    "versao": "1.0.1",
    "data": "2026-12-29",
    "resumo": "Chegaram a área Aprender, com 48 lições no tabuleiro, e o modo Competir, com rank. Também há consertos de travamento e de regras de empate.",

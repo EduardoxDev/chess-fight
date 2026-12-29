@@ -20,6 +20,7 @@ from .telas.inicio import Inicio
 from .telas.jogo import Jogo
 from .telas.nova import Nova
 from .telas.novidades import Novidades
+from .telas.online import Online
 from .telas.partidas import Partidas
 
 TELAS = {
@@ -33,6 +34,7 @@ TELAS = {
     "licao": Licao,
     "novidades": Novidades,
     "competir": Competir,
+    "online": Online,
 }
 TRANSICAO = 220  # ms
 JANELA_MINIMA = (900, 600)
@@ -151,4 +153,7 @@ class App:
         jogo = self.tela if isinstance(self.tela, Jogo) else getattr(self.tela, "voltar", None)
         if isinstance(jogo, Jogo):
             jogo.p.guardar()
+        conexao = getattr(self.tela, "conexao", None)
+        if conexao:  # fecha direito: o outro fica sabendo na hora e dá para voltar
+            conexao.fechar(esperar=1)
         self.ajustes.salvar()

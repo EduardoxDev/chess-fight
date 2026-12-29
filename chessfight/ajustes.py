@@ -55,6 +55,11 @@ class Ajustes:
     nome_pretas: str = ""
     nome_perfil: str = ""  # perfil usado nas partidas que valem pontos
     variante: int = 0  # 0 clássico, 1 Xadrez960
+    # última escolha em "Jogar online"
+    nome_online: str = ""
+    online_relogio: int = 4
+    online_cor: int = 2  # 0 brancas, 1 pretas, 2 sorteio
+    online_variante: int = 0
     versao_vista: str = ""  # última versão cujas novidades a pessoa abriu
     resolvidos: list = field(default_factory=list)  # desafios já feitos
     placar: dict = field(default_factory=dict)  # nível -> [vitórias, derrotas, empates]
@@ -68,7 +73,11 @@ class Ajustes:
             for f in fields(cls)
             if f.name in salvos and type(salvos[f.name]) is type(getattr(padrao, f.name))
         }
-        return cls(**validos)
+        a = cls(**validos)
+        a.online_relogio %= 7  # arquivo editado à mão não pode derrubar o jogo
+        a.online_cor %= 3
+        a.online_variante %= 2
+        return a
 
     def salvar(self):
         gravar("ajustes.json", asdict(self))

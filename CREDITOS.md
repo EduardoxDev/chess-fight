@@ -11,6 +11,7 @@ O Chess Fight é distribuído sob a **GPL-3.0-or-later** (veja `LICENSE`).
 | Peças Fantasia, Espacial e Celta | [Maurizio Monge](https://github.com/maurimo/chess-art) | MIT |
 | Peças MPChess | [Maxime Chupin](https://github.com/chupinmaxime) | GPL-3.0-or-later |
 | Janela, desenho e som ([pygame-ce](https://github.com/pygame-community/pygame-ce)) | comunidade pygame-ce | LGPL-2.1 |
+| Conexão do modo online ([websockets](https://github.com/python-websockets/websockets)) | Aymeric Augustin e colaboradores | BSD-3-Clause |
 
 Os arquivos das peças foram obtidos do repositório [lila](https://github.com/lichess-org/lila), do Lichess.
 

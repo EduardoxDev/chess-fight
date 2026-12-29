@@ -121,7 +121,7 @@ def test_quem_ja_jogava_continua_com_os_seus_dados(mesa):
 
 def test_versao_e_a_mesma_em_todo_lugar():
     projeto = re.search(r'^version = "(.+)"$', (RAIZ / "pyproject.toml").read_text(encoding="utf-8"), re.M)
-    assert __version__ == projeto[1] == novidades.versoes()[0]["versao"] == "1.0.1"
+    assert __version__ == projeto[1] == novidades.versoes()[0]["versao"] == "1.1.0"
     assert f"'{__version__}'" in (RAIZ / "versao_exe.txt").read_text(encoding="utf-8")
 
 
@@ -130,7 +130,7 @@ def test_changelog_md_esta_em_dia():
 
 
 def test_numeros_das_novidades_batem_com_a_trilha():
-    texto = novidades.versoes()[0]["novo"][0]
+    texto = next(v for v in novidades.versoes() if v["versao"] == "1.0.1")["novo"][0]
     for nivel in licoes.niveis():
         assert f"{nivel['nivel']} ({len(nivel['licoes'])}" in texto
 
@@ -145,7 +145,7 @@ def test_novidades_abre_cada_versao_rola_e_os_botoes_levam_a_novidade(mesa):
     for i in range(len(tela.versoes)):
         tela.escolher(i)
         mesa.desenhar()
-    tela.escolher(0)
+    tela.escolher([v["versao"] for v in tela.versoes].index("1.0.1"))
     mesa.desenhar()
     tecla(mesa, pygame.K_END)
     mesa.desenhar()
@@ -178,3 +178,11 @@ def test_som_desliga_e_volta_no_mesmo_volume(mesa):
     mesa.desenhar()
     tecla(mesa, pygame.K_m)
     assert mesa.app.ajustes.volume == 3
+
+
+def test_destaque_da_1_1_0_leva_ao_jogar_online(mesa):
+    mesa.app.ir("novidades")
+    mesa.desenhar()
+    area, _ = next((r, a) for r, a in mesa.tela.areas if r.w > 300)
+    mesa.tela.evento(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=area.center))
+    assert type(mesa.tela).__name__ == "Online"

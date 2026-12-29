@@ -23,6 +23,7 @@ class Inicio(Tela):
             self.itens.append(("Continuar", lambda: app.jogar(salva)))
         self.itens += [
             ("Nova partida", lambda: app.ir("nova")),
+            ("Jogar online", lambda: app.ir("online")),
             ("Aprender", lambda: app.ir("aprender")),
             ("Competir", lambda: app.ir("competir")),
             ("Desafios", lambda: app.ir("desafios")),
@@ -75,7 +76,7 @@ class Inicio(Tela):
         x = 68
         self.escrever("Chess Fight", x, 96, 62, titulo=True)
         self.escrever(f"Versão {__version__}", x + 4, 178, 16, self.cor.fraco)
-        passo = 48
+        passo = 44
         mexeu = self.mouse != self.ultimo_mouse
         self.ultimo_mouse = self.mouse
         for i, (nome, acao) in enumerate(self.itens):

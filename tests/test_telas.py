@@ -19,7 +19,7 @@ def test_clicar_no_centro_de_cada_casa_devolve_a_propria_casa(mesa, classe, inve
     assert v.casa_em((0, 0)) is None
 
 
-TELAS = "inicio nova configuracoes desafios desafio partidas aprender licao novidades competir".split()
+TELAS = "inicio nova configuracoes desafios desafio partidas aprender licao novidades competir online".split()
 
 
 @pytest.mark.parametrize("nome", TELAS)
@@ -97,7 +97,7 @@ def test_assistir_partida_ate_o_fim_e_ver_as_suas(mesa):
 def test_menu_pelo_teclado(mesa):
     for tecla in (pygame.K_DOWN, pygame.K_RETURN):
         mesa.tela.evento(pygame.event.Event(pygame.KEYDOWN, key=tecla))
-    assert type(mesa.tela).__name__ == "Aprender"
+    assert type(mesa.tela).__name__ == "Online"  # o item depois de "Nova partida"
 
 
 def test_partida_salva_aparece_no_menu(mesa):

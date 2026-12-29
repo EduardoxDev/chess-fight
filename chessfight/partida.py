@@ -155,8 +155,8 @@ class Partida:
             else:
                 self.encerrada = "Tempo esgotado", self.vitoria(not cor), not cor
 
-    def desistir(self):
-        perdedor = self.humano if self.contra_computador else self.t.turn
+    def desistir(self, cor=None):
+        perdedor = cor if cor is not None else self.humano if self.contra_computador else self.t.turn
         self.encerrada = "Desistência", self.vitoria(not perdedor), not perdedor
 
     def empatar(self):
