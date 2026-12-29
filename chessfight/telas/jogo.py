@@ -5,7 +5,7 @@ import threading
 import chess
 import pygame
 
-from .. import motor, temas, texto, visao
+from .. import motor, ranking, temas, texto, visao
 from ..partida import destino, em_perigo
 from .base import ACENTO, ACENTO_CLARO
 from .interacao import ComTabuleiro
@@ -26,6 +26,7 @@ class Jogo(ComTabuleiro):
         self.dica = None
         self.aviso = "", 0
         self.volume_anterior = app.ajustes.volume or 2
+        self.variacao = {}  # pontos antes e depois, numa partida que vale
         self.limpar()
 
     def limpar(self):
@@ -62,6 +63,7 @@ class Jogo(ComTabuleiro):
         if self.p.fim():
             self.app.som.fim()
         self.p.guardar()
+        self.contar_no_placar()
 
     def tentar(self, origem, alvo, animar=True):
         t = self.p.t
@@ -78,13 +80,26 @@ class Jogo(ComTabuleiro):
             self.jogar(jogadas[-1] if not jogadas[0].promotion else chess.Move(origem, alvo, chess.QUEEN), animar)
         return True
 
+    def ajuda_permitida(self):
+        """Valendo pontos não há dica, desfazer, barra de vantagem nem aviso de perigo."""
+        return not self.p.modo
+
+    def forca_do_computador(self, tipo):
+        """(profundidade, segundos, erro) da busca."""
+        if tipo == "dica":
+            return temas.NIVEIS[3][1:]
+        if not self.p.modo:
+            return temas.NIVEIS[self.p.nivel][1:]
+        profundidade, segundos, erro = ranking.forca(self.p.forca)
+        return profundidade, min(segundos, self.p.tempo[self.p.t.turn] / 25_000 + 0.1), erro
+
     def pensar(self, tipo):
-        nivel = temas.NIVEIS[self.p.nivel if tipo == "lance" else 3]
+        nivel = self.forca_do_computador(tipo)
         copia, pedido, parar = self.p.t.copy(), self.pedido, self.parar
         self.pensando = True
 
         def trabalho():
-            jogada = motor.escolher(copia, *nivel[1:], parar=parar)
+            jogada = motor.escolher(copia, *nivel, parar=parar)
             if pedido == self.pedido:
                 self.resposta = pedido, tipo, jogada
 
@@ -114,7 +129,9 @@ class Jogo(ComTabuleiro):
         self.p.contada = True
         self.p.guardar()
         self.p.registrar()
-        if self.p.contra_computador:
+        if self.p.modo:
+            self.variacao = ranking.registrar(self.p)
+        elif self.p.contra_computador:
             numeros = self.ajustes.placar.setdefault(str(self.p.nivel), [0, 0, 0])
             numeros[2 if fim[2] is None else 0 if fim[2] == self.p.humano else 1] += 1
             self.ajustes.salvar()
@@ -130,6 +147,8 @@ class Jogo(ComTabuleiro):
         self.promovendo, self.arrastando = None, False
 
     def desfazer(self):
+        if not self.ajuda_permitida():
+            return
         self.descartar_busca()
         self.p.desfazer()
         self.limpar()
@@ -137,7 +156,7 @@ class Jogo(ComTabuleiro):
         self.p.guardar()
 
     def pedir_dica(self):
-        if not self.pensando and self.pode_mexer():
+        if not self.pensando and self.pode_mexer() and self.ajuda_permitida():
             self.pensar("dica")
 
     def desistir(self):
@@ -147,6 +166,7 @@ class Jogo(ComTabuleiro):
         self.descartar_busca()
         self.p.desistir()
         self.limpar()
+        self.contar_no_placar()
 
     def alternar_som(self):
         if self.ajustes.volume:
@@ -162,6 +182,7 @@ class Jogo(ComTabuleiro):
     def empatar(self):
         self.p.empatar()
         self.limpar()
+        self.contar_no_placar()
 
     def salvar_pgn(self):
         try:
@@ -210,14 +231,14 @@ class Jogo(ComTabuleiro):
         self.jogador(not baixo, 12)  # depois do tabuleiro, para a sombra não cobrir
         self.jogador(baixo, 742)
         self.pecas_em_jogo(t)
-        if self.ajustes.avisar_perigo and self.pode_mexer():
+        if self.ajustes.avisar_perigo and self.ajuda_permitida() and self.pode_mexer():
             for casa in em_perigo(t):
                 v.seta(self.sup, casa, casa, (214, 72, 48))
         for de, para in self.marcas:
             v.seta(self.sup, de, para)
         if self.dica and self.vendo is None:
             v.seta(self.sup, self.dica.from_square, self.dica.to_square, (40, 108, 200))
-        if self.ajustes.barra_vantagem:
+        if self.ajustes.barra_vantagem and self.ajuda_permitida():
             self.barra(t, baixo)
         if p.fim() and not self.animacao and self.vendo is None:
             self.faixa_final()
@@ -288,7 +309,10 @@ class Jogo(ComTabuleiro):
         self.link("Menu", x, 24, self.sair_para_menu, 18)
         rotulo_som = "Desligar som" if self.ajustes.volume else "Ligar som"
         self.link(rotulo_som, 1060, 24, self.alternar_som, 18, ancora="topright")
-        self.link("Configurações", 1226, 24, lambda: self.app.ir("configuracoes", voltar=self), 18, ancora="topright")
+        if not p.modo or fim:  # abrir outra tela pararia o relógio de uma partida que vale
+            self.link(
+                "Configurações", 1226, 24, lambda: self.app.ir("configuracoes", voltar=self), 18, ancora="topright"
+            )
 
         if fim:
             situacao, detalhe = "Fim de jogo", fim[1]
@@ -303,6 +327,8 @@ class Jogo(ComTabuleiro):
         if self.vendo is not None:
             situacao, detalhe = "Revendo", f"Posição após {self.vendo} de {len(p.notas)} meios-lances"
         self.escrever(situacao, x, 66, 38, titulo=True)
+        if p.modo:
+            self.pontos(p, fim)
         self.escrever(detalhe, x, 118, 18, ACENTO_CLARO if p.t.is_check() and not fim else self.cor.fraco)
         self.linha(x, 156, 448)
         self.lista_de_lances(x, 170)
@@ -314,12 +340,15 @@ class Jogo(ComTabuleiro):
             self.link(rotulo, cx, 548, lambda alvo=alvo: self.ver(alvo), 18, apagado=not p.notas)
         self.linha(x, 592, 448)
 
-        if fim:
+        if fim and p.modo:
+            self.principal("Voltar a competir", x, 612, 448, lambda: self.app.ir("competir"))
+        elif fim:
             self.principal("Revanche", x, 612, 448, self.revanche)
             self.link("Nova partida", colunas[0], 692, lambda: self.app.ir("nova"), 18)
         else:
-            self.link("Dica", colunas[0], 612, self.pedir_dica, 18, apagado=p.vez_do_computador())
-            self.link("Desfazer", colunas[1], 612, self.desfazer, 18, apagado=not p.notas)
+            if self.ajuda_permitida():
+                self.link("Dica", colunas[0], 612, self.pedir_dica, 18, apagado=p.vez_do_computador())
+                self.link("Desfazer", colunas[1], 612, self.desfazer, 18, apagado=not p.notas)
             self.link("Virar", colunas[2], 612, lambda: setattr(self, "virado", not self.virado), 18)
             self.link("3D" if not self.ajustes.visao else "2D", colunas[3], 612, self.trocar_visao, 18)
             rotulo = "Confirmar?" if self.confirmar else "Desistir"
@@ -330,6 +359,22 @@ class Jogo(ComTabuleiro):
         self.link("Salvar partida", colunas[2], linha_salvar, self.salvar_pgn, 18, apagado=not p.notas)
         if self.aviso[0] and pygame.time.get_ticks() - self.aviso[1] < 5000:
             self.escrever(self.aviso[0], x, 732, 15, self.cor.fraco)
+
+    def pontos(self, p, fim):
+        """O que está valendo e, no fim, quanto cada um ganhou ou perdeu."""
+        nome = "Ranqueada" if p.modo == "ranqueada" else "Normal"
+        if not fim or not self.variacao:
+            self.escrever(nome, 1226, 82, 18, self.cor.fraco, ancora="topright")
+            return
+        for i, (quem, (antes, depois)) in enumerate(self.variacao.items()):
+            escrito = f"{quem}: {antes} para {depois}" if len(self.variacao) > 1 else f"{antes} para {depois}"
+            self.escrever(escrito, 1226, 74 + i * 26, 19, ancora="topright", forte=True)
+        if p.modo == "ranqueada" and len(self.variacao) == 1:
+            ((antes, depois),) = self.variacao.values()
+            novo, velho = ranking.rank(depois), ranking.rank(antes)
+            if novo != velho:
+                verbo = "Subiu" if depois > antes else "Desceu"
+                self.escrever(f"{verbo} para {novo.nome}", 1226, 104, 18, ACENTO_CLARO, True, ancora="topright")
 
     def lista_de_lances(self, x, y):
         pares = [self.p.notas[i : i + 2] for i in range(0, len(self.p.notas), 2)]

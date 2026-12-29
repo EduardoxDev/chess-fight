@@ -13,6 +13,7 @@ from . import __version__, arte, temas
 from .ajustes import Ajustes
 from .som import Som
 from .telas.aprender import Aprender, Licao
+from .telas.competir import Competir
 from .telas.configuracoes import Configuracoes
 from .telas.desafios import Desafio, Desafios
 from .telas.inicio import Inicio
@@ -31,6 +32,7 @@ TELAS = {
     "aprender": Aprender,
     "licao": Licao,
     "novidades": Novidades,
+    "competir": Competir,
 }
 TRANSICAO = 220  # ms
 JANELA_MINIMA = (900, 600)

@@ -11,6 +11,7 @@ from . import ajustes, temas
 LETRAS = {"K": "R", "Q": "D", "R": "T", "B": "B", "N": "C"}  # notação em português
 VALOR = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
 ARQUIVO = "partida.json"
+RANQUEADA = "ranqueada.json"  # a partida valendo pontos é salva à parte, para uma livre não apagar
 HISTORICO = "historico.json"
 
 
@@ -44,9 +45,20 @@ def em_perigo(t):
 
 class Partida:
     def __init__(
-        self, contra_computador=True, nivel=2, humano=chess.WHITE, relogio=0, nomes=("", ""), fen=None, chess960=False
+        self,
+        contra_computador=True,
+        nivel=2,
+        humano=chess.WHITE,
+        relogio=0,
+        nomes=("", ""),
+        fen=None,
+        chess960=False,
+        modo="",
+        forca=0,
     ):
         self.contra_computador, self.nivel, self.humano = contra_computador, nivel, humano
+        self.modo = modo  # "" partida livre, "ranqueada" ou "normal"
+        self.forca = forca  # pontos do computador numa partida que vale
         self.relogio = relogio
         _, segundos, self.acrescimo = temas.RELOGIOS[relogio]
         self.tempo = {chess.WHITE: segundos * 1000, chess.BLACK: segundos * 1000}
@@ -62,6 +74,8 @@ class Partida:
         if self.contra_computador:
             if cor == self.humano:
                 return digitado or "Você"
+            if self.modo:
+                return f"Computador ({self.forca})"
             return f"Computador ({temas.NIVEIS[self.nivel][0].lower()})"
         return digitado or ("Brancas" if cor else "Pretas")
 
@@ -150,10 +164,12 @@ class Partida:
 
     # ---------- arquivos ----------
     def guardar(self):
-        if not self.notas or self.fim():
-            return ajustes.gravar(ARQUIVO, {})
+        arquivo = RANQUEADA if self.modo else ARQUIVO
+        # valendo pontos, salva desde o começo: sair antes do primeiro lance não troca o adversário
+        if not (self.notas or self.modo) or self.fim():
+            return ajustes.gravar(arquivo, {})
         ajustes.gravar(
-            ARQUIVO,
+            arquivo,
             {
                 "contra_computador": self.contra_computador,
                 "nivel": self.nivel,
@@ -164,12 +180,14 @@ class Partida:
                 "jogadas": [j.uci() for j in self.t.move_stack],
                 "fen": self.t.root().fen(),
                 "chess960": self.t.chess960,
+                "modo": self.modo,
+                "forca": self.forca,
             },
         )
 
     @classmethod
-    def salva(cls):
-        d = ajustes.ler(ARQUIVO, {})
+    def salva(cls, arquivo=ARQUIVO):
+        d = ajustes.ler(arquivo, {})
         try:
             p = cls(
                 d["contra_computador"],
@@ -179,6 +197,8 @@ class Partida:
                 tuple(d["nomes"]),
                 d.get("fen"),
                 d.get("chess960", False),
+                d.get("modo", ""),
+                d.get("forca", 0),
             )
             for uci in d["jogadas"]:
                 p.jogar(p.t.parse_uci(uci))

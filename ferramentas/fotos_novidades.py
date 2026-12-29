@@ -13,7 +13,7 @@ sys.path.insert(0, str(RAIZ))
 import chess
 import pygame
 
-from chessfight import licoes
+from chessfight import licoes, ranking
 from chessfight.app import App
 from chessfight.partida import Partida
 
@@ -39,8 +39,9 @@ app.quadro(tela, (-1, -1))
 app.tela.mover(app.tela.passo.aceitos[0])
 foto("licao.png")
 
-app.ir("licao", ident="kasparov")
-foto("mestre.png")
+ranking.gravar("Você", rank=1140, rate=1020, ranqueada=[14, 9, 2])
+app.ir("competir")
+foto("competir.png")
 
 app.ajustes.avisar_perigo = True
 app.jogar(Partida(contra_computador=False))

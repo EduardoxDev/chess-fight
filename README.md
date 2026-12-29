@@ -46,6 +46,7 @@ e abra. É um arquivo só, sem instalador.
 | **Regras** | Roque, en passant, promoção, afogamento, repetição, 50 lances e material insuficiente |
 | **Relógio** | De 1 a 30 minutos, com ou sem acréscimo |
 | **Análise** | Dica, desfazer, revisão de lances e barra de vantagem |
+| **Competir** | Seis ranks, ranqueada e normal, contra o computador ou outra pessoa no mesmo computador |
 | **Aprender** | 48 lições em 5 níveis, do movimento das peças a partidas clássicas, com progresso salvo |
 | **Novidades** | O que mudou em cada versão, dentro do jogo |
 | **Desafios** | 12 mates em 1 e 12 mates em 2, cada um com solução única verificada por teste |
@@ -131,7 +132,7 @@ ferramentas/    geradores de desafios, capturas e animação
 docs/           imagens
 ```
 
-Ajustes, placar, progresso das lições e partida em andamento ficam em `%APPDATA%\ChessFight`.
+Ajustes, placar, rank, progresso das lições e partida em andamento ficam em `%APPDATA%\ChessFight`.
 
 Ao enviar uma tag `v*`, o GitHub Actions roda os testes, gera o executável e publica a release.
 

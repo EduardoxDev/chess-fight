@@ -163,3 +163,11 @@ def test_fechar_o_jogo_de_dentro_das_configuracoes_guarda_o_relogio(mesa):
     mesa.app.ir("configuracoes", voltar=mesa.tela)
     mesa.app.encerrar()
     assert Partida.salva().tempo[chess.BLACK] == 295_000
+
+
+def test_restaurar_o_padrao_nao_apaga_os_desafios_resolvidos(mesa):
+    a = mesa.app.ajustes
+    a.resolvidos, a.tabuleiro = ["posicao"], 4
+    mesa.app.ir("configuracoes")
+    mesa.tela.padrao()
+    assert a.resolvidos == ["posicao"] and a.tabuleiro == 0

@@ -53,6 +53,7 @@ class Ajustes:
     relogio: int = 0
     nome_brancas: str = ""
     nome_pretas: str = ""
+    nome_perfil: str = ""  # perfil usado nas partidas que valem pontos
     variante: int = 0  # 0 clássico, 1 Xadrez960
     versao_vista: str = ""  # última versão cujas novidades a pessoa abriu
     resolvidos: list = field(default_factory=list)  # desafios já feitos

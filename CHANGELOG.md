@@ -4,11 +4,14 @@ Gerado de `recursos/novidades.json` por `ferramentas/changelog.py`. Edite o JSON
 
 ## 1.0.1 (29/12/2026)
 
-A maior novidade é a área Aprender: 48 lições no tabuleiro, de como a torre anda até partidas de mestres. Também há consertos de travamento e de regras de empate.
+Chegaram a área Aprender, com 48 lições no tabuleiro, e o modo Competir, com rank. Também há consertos de travamento e de regras de empate.
 
 ### Novo
 
 - Área Aprender com cinco níveis: Primeiros passos (14 lições), Iniciante (10), Intermediário (8), Avançado (8) e Mestre e grande mestre (8).
+- Modo Competir com seis ranks: Peão, Cavalo, Bispo, Torre, Dama e Rei.
+- Ranqueada: vale pontos de rank, contra o computador com força parecida com a sua ou contra outra pessoa no mesmo computador. Sem dica e sem desfazer.
+- Normal: o adversário é escolhido pelo seu rate, e o rank não muda. Os pontos valem só neste computador; não há partida pela internet.
 - Página Novidades, esta aqui, com o que mudou em cada versão.
 - Opção "Avisar peça em perigo", em Configurações, aba Jogo.
 - Desligar e ligar o som sem sair da partida, no alto do painel ou com a tecla M.
@@ -32,6 +35,7 @@ A maior novidade é a área Aprender: 48 lições no tabuleiro, de como a torre 
 - Rever lances com a escolha da promoção aberta deixava as quatro peças presas na tela.
 - A tecla H, na vez do computador, pedia uma dica no lugar da resposta dele.
 - Fechar o jogo estando nas Configurações perdia o tempo do relógio desde o último lance.
+- O botão Restaurar o padrão, nas Configurações, apagava os desafios já resolvidos.
 - Com nome comprido e muitas capturas, as peças capturadas cobriam o relógio.
 
 ## 1.0.0 (28/12/2026)

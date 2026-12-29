@@ -19,7 +19,7 @@ def test_clicar_no_centro_de_cada_casa_devolve_a_propria_casa(mesa, classe, inve
     assert v.casa_em((0, 0)) is None
 
 
-TELAS = "inicio nova configuracoes desafios desafio partidas aprender licao novidades".split()
+TELAS = "inicio nova configuracoes desafios desafio partidas aprender licao novidades competir".split()
 
 
 @pytest.mark.parametrize("nome", TELAS)

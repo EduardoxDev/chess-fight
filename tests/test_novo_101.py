@@ -152,7 +152,7 @@ def test_novidades_abre_cada_versao_rola_e_os_botoes_levam_a_novidade(mesa):
     assert tela.rolagem > 0 and mesa.app.ajustes.versao_vista == __version__
     tecla(mesa, pygame.K_HOME)
     mesa.desenhar()
-    area, abrir = next((r, a) for r, a in tela.areas if r.w > 300)  # a primeira foto
+    area, _ = next((r, a) for r, a in tela.areas if r.w > 300)  # a primeira foto
     tela.evento(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=area.center))
     assert isinstance(mesa.tela, Aprender)
 

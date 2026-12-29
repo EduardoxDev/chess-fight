@@ -35,9 +35,8 @@ class Configuracoes(Tela):
         self.app.mostrar(self.voltar) if self.voltar else self.app.ir("inicio")
 
     def padrao(self):
-        novo = Ajustes(
-            placar=self.ajustes.placar, nome_brancas=self.ajustes.nome_brancas, nome_pretas=self.ajustes.nome_pretas
-        )
+        dados_da_pessoa = ("placar", "resolvidos", "nome_brancas", "nome_pretas", "nome_perfil", "versao_vista")
+        novo = Ajustes(**{nome: getattr(self.ajustes, nome) for nome in dados_da_pessoa})
         cheia = self.ajustes.tela_cheia
         self.ajustes.__dict__.update(novo.__dict__)
         if cheia:
