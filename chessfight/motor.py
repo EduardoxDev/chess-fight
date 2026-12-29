@@ -54,9 +54,9 @@ def _ordenar(t, jogadas):
     return sorted(jogadas, key=peso, reverse=True)
 
 
-def _capturas(t, alfa, beta, limite):
+def _capturas(t, alfa, beta, acabou):
     """Segue só as capturas, para não parar no meio de uma troca."""
-    if time.monotonic() > limite:
+    if acabou():
         raise TempoEsgotado
     nota = _avaliar(t)
     if nota >= beta:
@@ -64,7 +64,7 @@ def _capturas(t, alfa, beta, limite):
     alfa = max(alfa, nota)
     for j in _ordenar(t, t.generate_legal_captures()):
         t.push(j)
-        nota = -_capturas(t, -beta, -alfa, limite)
+        nota = -_capturas(t, -beta, -alfa, acabou)
         t.pop()
         if nota >= beta:
             return beta
@@ -72,17 +72,17 @@ def _capturas(t, alfa, beta, limite):
     return alfa
 
 
-def _busca(t, nivel, alfa, beta, altura, limite):
+def _busca(t, nivel, alfa, beta, altura, acabou):
     if t.is_repetition(2) or t.halfmove_clock >= 100 or t.is_insufficient_material():
         return 0
     jogadas = list(t.legal_moves)
     if not jogadas:
         return -MATE + altura if t.is_check() else 0
     if nivel <= 0:
-        return _capturas(t, alfa, beta, limite)
+        return _capturas(t, alfa, beta, acabou)
     for j in _ordenar(t, jogadas):
         t.push(j)
-        nota = -_busca(t, nivel - 1, -beta, -alfa, altura + 1, limite)
+        nota = -_busca(t, nivel - 1, -beta, -alfa, altura + 1, acabou)
         t.pop()
         if nota >= beta:
             return beta
@@ -90,9 +90,15 @@ def _busca(t, nivel, alfa, beta, altura, limite):
     return alfa
 
 
-def escolher(tabuleiro, profundidade=4, segundos=1.5, erro=0):
-    """Aprofunda até o limite; `erro` sorteia um engano para os níveis fáceis."""
+def _relogio(segundos, parar=None):
+    """Função que diz se a busca deve parar: acabou o tempo ou ninguém quer mais a resposta."""
     limite = time.monotonic() + segundos
+    return lambda: time.monotonic() > limite or (parar is not None and parar.is_set())
+
+
+def escolher(tabuleiro, profundidade=4, segundos=1.5, erro=0, parar=None):
+    """Aprofunda até o limite; `erro` sorteia um engano para os níveis fáceis."""
+    acabou = _relogio(segundos, parar)
     jogadas = list(tabuleiro.legal_moves)
     random.shuffle(jogadas)
     jogadas = _ordenar(tabuleiro, jogadas)
@@ -105,7 +111,7 @@ def escolher(tabuleiro, profundidade=4, segundos=1.5, erro=0):
                 t.push(j)
                 # com erro, cada jogada precisa da nota exata, sem poda na raiz
                 teto = MATE + 1 if erro else -alfa
-                nota = -_busca(t, nivel - 1, -MATE - 1, teto, 1, limite)
+                nota = -_busca(t, nivel - 1, -MATE - 1, teto, 1, acabou)
                 t.pop()
                 sorteada = nota + random.gauss(0, erro) if erro else nota
                 if sorteada > preferida:
@@ -124,7 +130,7 @@ def escolher(tabuleiro, profundidade=4, segundos=1.5, erro=0):
 def avaliar(tabuleiro):
     """Vantagem das brancas em centipeões, depois de resolvidas as capturas."""
     try:
-        nota = _capturas(tabuleiro.copy(), -MATE, MATE, time.monotonic() + 0.3)
+        nota = _capturas(tabuleiro.copy(), -MATE, MATE, _relogio(0.3))
     except TempoEsgotado:
         nota = _avaliar(tabuleiro)
     return nota if tabuleiro.turn else -nota

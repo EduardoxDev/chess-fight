@@ -3,6 +3,7 @@
 import chess
 import pygame
 
+from ..partida import destino_do_ultimo
 from ..visao import OURO
 from .base import Tela
 
@@ -50,20 +51,19 @@ class ComTabuleiro(Tela):
         if self.animacao:
             jogada, inicio, morta, onde = self.animacao
             avanco = (pygame.time.get_ticks() - inicio) / DURACAO[self.ajustes.animacao or 2]
-            if avanco >= 1 or t.piece_at(jogada.to_square) is None:
+            para = destino_do_ultimo(t) if t.move_stack else None
+            if avanco >= 1 or para is None:
                 self.animacao = None
             else:
-                anim = jogada, avanco, morta, onde
-                escondidas.add(jogada.to_square)
+                anim = jogada, para, avanco, morta, onde
+                escondidas.add(para)
         v.pecas(self.sup, t, escondidas, erguidas)
 
         if anim:
-            jogada, avanco, morta, onde = anim
+            jogada, para, avanco, morta, onde = anim
             if morta:  # a capturada some aos poucos
                 v.peca_na_casa(self.sup, morta.symbol(), onde, alfa=int(255 * (1 - avanco)))
-            v.peca_andando(
-                self.sup, t.piece_at(jogada.to_square).symbol(), jogada.from_square, jogada.to_square, avanco
-            )
+            v.peca_andando(self.sup, t.piece_at(para).symbol(), jogada.from_square, para, avanco)
         if self.arrastando and self.escolhida is not None:
             v.peca_no_ponto(self.sup, t.piece_at(self.escolhida).symbol(), self.mouse)
 

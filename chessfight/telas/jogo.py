@@ -6,6 +6,7 @@ import chess
 import pygame
 
 from .. import motor, temas, texto, visao
+from ..partida import destino
 from .base import ACENTO, ACENTO_CLARO
 from .interacao import ComTabuleiro
 
@@ -22,6 +23,7 @@ class Jogo(ComTabuleiro):
         self.vendo = None  # meio-lance em revisão; None = posição atual
         self.pedido = 0  # muda para descartar respostas antigas do computador
         self.pensando = False
+        self.parar = threading.Event()
         self.resposta = None
         self.dica = None
         self.aviso = "", 0
@@ -38,12 +40,17 @@ class Jogo(ComTabuleiro):
 
     def descartar_busca(self):
         self.pedido += 1
+        self.parar.set()  # a busca antiga para de gastar o processador
+        self.parar = threading.Event()
         self.pensando = False
         self.resposta = None
         self.dica = None
 
     # ---------- jogadas ----------
     def jogar(self, jogada, animar=True):
+        if self.p.fim():  # o tempo pode acabar com a promoção aberta ou a peça na mão
+            self.limpar()
+            return
         t = self.p.t
         captura = t.is_capture(jogada)
         self.descartar_busca()
@@ -57,24 +64,28 @@ class Jogo(ComTabuleiro):
             self.app.som.fim()
         self.p.guardar()
 
-    def tentar(self, origem, destino, animar=True):
-        jogadas = [j for j in self.p.t.legal_moves if j.from_square == origem and j.to_square == destino]
+    def tentar(self, origem, alvo, animar=True):
+        t = self.p.t
+        legais = [j for j in t.legal_moves if j.from_square == origem]
+        jogadas = [j for j in legais if j.to_square == alvo]
+        if not jogadas and t.chess960:  # roque: vale clicar na casa onde o rei vai parar
+            jogadas = [j for j in legais if t.is_castling(j) and destino(t, j) == alvo]
         if not jogadas:
             return False
         if jogadas[0].promotion and not self.ajustes.dama_automatica:
-            self.promovendo = origem, destino
+            self.promovendo = origem, alvo
             self.arrastando = False
         else:
-            self.jogar(jogadas[-1] if not jogadas[0].promotion else chess.Move(origem, destino, chess.QUEEN), animar)
+            self.jogar(jogadas[-1] if not jogadas[0].promotion else chess.Move(origem, alvo, chess.QUEEN), animar)
         return True
 
     def pensar(self, tipo):
         nivel = temas.NIVEIS[self.p.nivel if tipo == "lance" else 3]
-        copia, pedido = self.p.t.copy(), self.pedido
+        copia, pedido, parar = self.p.t.copy(), self.pedido, self.parar
         self.pensando = True
 
         def trabalho():
-            jogada = motor.escolher(copia, *nivel[1:])
+            jogada = motor.escolher(copia, *nivel[1:], parar=parar)
             if pedido == self.pedido:
                 self.resposta = pedido, tipo, jogada
 
@@ -82,6 +93,8 @@ class Jogo(ComTabuleiro):
 
     def atualizar(self, ms):
         self.p.correr_relogio(ms)
+        if self.p.fim():
+            self.promovendo, self.arrastando = None, False
         if self.resposta:
             pedido, tipo, jogada = self.resposta
             self.resposta = None
@@ -115,6 +128,7 @@ class Jogo(ComTabuleiro):
         lance = max(0, min(len(self.p.notas), lance))
         self.vendo = None if lance == len(self.p.notas) else lance
         self.escolhida, self.animacao, self.dica = None, None, None
+        self.promovendo, self.arrastando = None, False
 
     def desfazer(self):
         self.descartar_busca()
@@ -124,7 +138,7 @@ class Jogo(ComTabuleiro):
         self.p.guardar()
 
     def pedir_dica(self):
-        if not self.pensando and self.vendo is None:
+        if not self.pensando and self.pode_mexer():
             self.pensar("dica")
 
     def desistir(self):
@@ -229,7 +243,8 @@ class Jogo(ComTabuleiro):
         tiradas = p.capturadas(cor, lance)
         x = (r.right - self.x0) / self.u + 18
         if tiradas:
-            passo = min(19, 250 / len(tiradas))
+            # o espaço até o relógio é fixo: com nome comprido as peças se encostam mais
+            passo = max(3, min(19, (520 - x) / max(1, len(tiradas) - 1)))
             faixa = self.ret(x, y + 7, passo * (len(tiradas) - 1) + 40, 32)
             pygame.draw.rect(self.sup, (206, 186, 152), faixa, border_radius=faixa.h // 2)
             for i, peca in enumerate(tiradas):
@@ -392,7 +407,7 @@ class Jogo(ComTabuleiro):
                 pygame.K_RIGHT: lambda: self.ver(self.lance_visto() + 1),
                 pygame.K_HOME: lambda: self.ver(0),
                 pygame.K_END: lambda: self.ver(len(self.p.notas)),
-                pygame.K_ESCAPE: self.sair_para_menu,
+                pygame.K_ESCAPE: self.limpar if self.promovendo else self.sair_para_menu,
                 pygame.K_h: self.pedir_dica,
                 pygame.K_z: self.desfazer,
                 pygame.K_f: lambda: setattr(self, "virado", not self.virado),

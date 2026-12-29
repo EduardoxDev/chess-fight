@@ -27,6 +27,7 @@ TELAS = {
     "partidas": Partidas,
 }
 TRANSICAO = 220  # ms
+JANELA_MINIMA = (900, 600)
 
 
 def _windows_em_modo_claro():
@@ -69,6 +70,7 @@ class App:
             largura, altura = pygame.display.get_desktop_sizes()[0]
             h = int(min(altura * 0.86, largura * 0.92 / 1.6))
             self.janela = pygame.display.set_mode((int(h * 1.6), h), pygame.RESIZABLE)
+            pygame.Window.from_display_module().minimum_size = JANELA_MINIMA
 
     def icone(self):
         img = pygame.Surface((256, 256), pygame.SRCALPHA)
@@ -131,7 +133,12 @@ class App:
             self.tela.atualizar(ms)
             self.quadro(self.janela, pygame.mouse.get_pos())
             pygame.display.flip()
-        if isinstance(self.tela, Jogo):
-            self.tela.p.guardar()
-        self.ajustes.salvar()
+        self.encerrar()
         pygame.quit()
+
+    def encerrar(self):
+        """Guarda a partida em andamento (mesmo vista das configurações) e as preferências."""
+        jogo = self.tela if isinstance(self.tela, Jogo) else getattr(self.tela, "voltar", None)
+        if isinstance(jogo, Jogo):
+            jogo.p.guardar()
+        self.ajustes.salvar()

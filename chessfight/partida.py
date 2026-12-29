@@ -14,6 +14,19 @@ ARQUIVO = "partida.json"
 HISTORICO = "historico.json"
 
 
+def destino(antes, jogada):
+    """Casa onde a peça que se moveu vai parar. No Xadrez960 o roque é escrito como "rei pega a torre"."""
+    if antes.is_castling(jogada):
+        coluna = 6 if antes.is_kingside_castling(jogada) else 2
+        return chess.square(coluna, chess.square_rank(jogada.from_square))
+    return jogada.to_square
+
+
+def destino_do_ultimo(t):
+    antes = t.copy(stack=1)
+    return destino(antes, antes.pop())
+
+
 class Partida:
     def __init__(
         self, contra_computador=True, nivel=2, humano=chess.WHITE, relogio=0, nomes=("", ""), fen=None, chess960=False
@@ -49,16 +62,23 @@ class Partida:
         """(título, detalhe, vencedor) ou None."""
         if self.encerrada:
             return self.encerrada
-        r = self.t.outcome(claim_draw=True)
+        r = self.t.outcome()
         if r is None:
+            # só o que já aconteceu no tabuleiro: um empate que dependeria do próximo lance não encerra a partida
+            if self.t.is_fifty_moves():
+                return "Empate", "50 lances sem captura nem lance de peão", None
+            if self.t.is_repetition(3):
+                return "Empate", "A mesma posição apareceu três vezes", None
             return None
         if r.winner is not None:
             return "Xeque-mate", self.vitoria(r.winner), r.winner
         motivo = {
             chess.Termination.STALEMATE: "Rei afogado",
             chess.Termination.INSUFFICIENT_MATERIAL: "Sem peças para dar mate",
+            chess.Termination.SEVENTYFIVE_MOVES: "75 lances sem captura nem lance de peão",
+            chess.Termination.FIVEFOLD_REPETITION: "A mesma posição apareceu cinco vezes",
         }
-        return "Empate", motivo.get(r.termination, "Posição repetida ou 50 lances"), None
+        return "Empate", motivo[r.termination], None
 
     def posicao(self, lance):
         """Tabuleiro depois de `lance` meios-lances."""
@@ -88,7 +108,7 @@ class Partida:
             self.tempo[quem] += self.acrescimo * 1000
 
     def desfazer(self):
-        if not self.t.move_stack or self.encerrada:
+        if not self.t.move_stack or self.fim():
             return
         quantas = 2 if self.contra_computador and self.t.turn == self.humano else 1
         for _ in range(min(quantas, len(self.t.move_stack))):

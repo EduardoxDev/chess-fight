@@ -10,6 +10,7 @@ import chess
 import pygame
 
 from . import arte, temas, texto
+from .partida import destino
 
 OURO = (232, 180, 62)
 VERDE = (46, 140, 70)
@@ -133,7 +134,7 @@ class Visao:
 
     def _chave(self):
         a = self.ajustes
-        return self.s, self.borda, a.tabuleiro, a.moldura, a.coordenadas, self.invertido, self.moldura.size
+        return self.s, self.borda, a.tabuleiro, a.moldura, a.coordenadas, self.invertido, tuple(self.moldura)
 
     def _montar(self):
         s, lado = self.s, self.moldura.w
@@ -173,6 +174,8 @@ class Visao:
         for j in t.legal_moves:
             if j.from_square != origem:
                 continue
+            if t.chess960 and t.is_castling(j):  # marca também onde o rei vai parar
+                self._disco(tela, destino(t, j), (30, 16, 6, 110), 0.16)
             if j.to_square == sobre:
                 self.pintar(tela, sobre, OURO, 120)
             if t.is_capture(j):

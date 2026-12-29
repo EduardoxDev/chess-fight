@@ -5,7 +5,7 @@ import pygame
 
 from .. import ajustes, temas, visao
 from ..classicas import CLASSICAS
-from ..partida import HISTORICO, LETRAS
+from ..partida import HISTORICO, LETRAS, destino_do_ultimo
 from .base import ACENTO_CLARO, Tela
 
 POR_PAGINA = 7
@@ -103,11 +103,10 @@ class Partidas(Tela):
             v.xeque(self.sup, self.t.king(self.t.turn))
         avanco = (pygame.time.get_ticks() - self.animado) / 260
         andando = ultima if ultima and avanco < 1 else None
-        v.pecas(self.sup, self.t, menos=(andando.to_square,) if andando else ())
+        para = destino_do_ultimo(self.t) if andando else None
+        v.pecas(self.sup, self.t, menos=(para,) if andando else ())
         if andando:
-            v.peca_andando(
-                self.sup, self.t.piece_at(andando.to_square).symbol(), andando.from_square, andando.to_square, avanco
-            )
+            v.peca_andando(self.sup, self.t.piece_at(para).symbol(), andando.from_square, para, avanco)
 
         for rotulo, x, acao in (
             ("Início", 60, lambda: self.ver(0)),
