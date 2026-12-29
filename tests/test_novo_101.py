@@ -1,11 +1,11 @@
 """O que a 1.0.1 trouxe de novo, usado pela tela como um jogador faria."""
 
+import re
 from pathlib import Path
 
 import chess
 import pygame
 import pytest
-import tomllib
 
 from chessfight import __version__, ajustes, licoes, novidades
 from chessfight.arte import RECURSOS
@@ -120,8 +120,8 @@ def test_quem_ja_jogava_continua_com_os_seus_dados(mesa):
 
 
 def test_versao_e_a_mesma_em_todo_lugar():
-    projeto = tomllib.loads((RAIZ / "pyproject.toml").read_text(encoding="utf-8"))
-    assert __version__ == projeto["project"]["version"] == novidades.versoes()[0]["versao"] == "1.0.1"
+    projeto = re.search(r'^version = "(.+)"$', (RAIZ / "pyproject.toml").read_text(encoding="utf-8"), re.M)
+    assert __version__ == projeto[1] == novidades.versoes()[0]["versao"] == "1.0.1"
     assert f"'{__version__}'" in (RAIZ / "versao_exe.txt").read_text(encoding="utf-8")
 
 
