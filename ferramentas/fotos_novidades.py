@@ -3,7 +3,6 @@
 import os
 import sys
 import tempfile
-import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -16,9 +15,7 @@ import pygame
 
 from chessfight import licoes, ranking
 from chessfight.app import App
-from chessfight.online.cliente import Conexao
 from chessfight.partida import Partida
-from chessfight.telas.jogo_online import JogoOnline
 
 app = App()
 app.ajustes.fundo, app.ajustes.transicoes, app.ajustes.animacao = "escuro", False, 0
@@ -53,33 +50,4 @@ for lance in "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nf6 d4 Nxe4".split():
     app.tela.jogar(app.tela.p.t.parse_san(lance), animar=False)
 assert chess.E4 not in app.tela.p.t.piece_map() or app.tela.p.t.turn == chess.WHITE
 foto("perigo.png")
-# as telas do online com dados de exemplo, sem ligar em servidor nenhum
-os.environ["CHESSFIGHT_SERVIDOR"] = "ws://127.0.0.1:9"
-app.ajustes.avisar_perigo = False
-partida = chess.Board()
-for lance in "e4 e5 Nf3 Nc6 Bc4 Nf6".split():
-    partida.push_san(lance)
-estado = {
-    "codigo": "K7A4CE",
-    "voce": "w",
-    "nomes": ["Ana", "Bia"],
-    "partida": 1,
-    "relogio": 4,
-    "chess960": False,
-    "fen": chess.STARTING_FEN,
-    "lances": [j.uci() for j in partida.move_stack],
-    "tempo": [552_000, 538_000],
-    "fim": None,
-    "conectado": [True, False],
-    "saiu": [False, False],
-    "volta_em": 161,
-    "empate": None,
-    "revanche": [False, False],
-}
-app.ir("online")
-app.tela.esperando = {**estado, "nomes": ["Ana", ""], "lances": []}
-app.tela.desde = time.monotonic()
-foto("online.png")
-app.mostrar(JogoOnline(app, Conexao("ws://127.0.0.1:9", {}), estado))
-foto("online-partida.png")
 print("imagens em recursos/novidades/")

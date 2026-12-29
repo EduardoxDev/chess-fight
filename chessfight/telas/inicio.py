@@ -5,6 +5,7 @@ import pygame
 
 from .. import __version__, arte
 from ..classicas import CLASSICAS
+from ..online.cliente import endereco_do_servidor
 from ..partida import Partida
 from ..visao import VisaoPerspectiva
 from .base import ACENTO_CLARO, Tela
@@ -17,6 +18,7 @@ class Inicio(Tela):
         self.classica = CLASSICAS[app.proxima_classica % len(CLASSICAS)]
         app.proxima_classica += 1
         self.lances = self.classica.lances.split()
+        self.em_breve = not endereco_do_servidor()  # sem servidor, o online é só anunciado
         salva = Partida.salva()
         self.itens = []
         if salva:
@@ -93,6 +95,8 @@ class Inicio(Tela):
             r = self.escrever(
                 nome, x + 56, y + 23, 28, self.cor.texto if escolhido else self.cor.fraco, titulo=True, ancora="midleft"
             )
+            if nome == "Jogar online" and self.em_breve:
+                self.escrever("Em breve", (r.right - self.x0) / self.u + 14, y + 24, 15, ACENTO_CLARO, ancora="midleft")
             if nome == "Novidades" and self.ajustes.versao_vista != __version__:
                 # há novidades que a pessoa ainda não abriu
                 pygame.draw.circle(self.sup, ACENTO_CLARO, (r.right + self.px(14), r.centery), max(3, self.px(5)))

@@ -33,7 +33,7 @@ class Online(Tela):
         self.visao = visao.criar(app.ajustes)
         sessao = ajustes.ler(SESSAO, {})
         # o endereço tem de ser o mesmo: a chave da sala não vai para outro servidor
-        minha = sessao.get("url") == self.url and sessao.get("codigo") and sessao.get("aberta", True)
+        minha = self.url and sessao.get("url") == self.url and sessao.get("codigo") and sessao.get("aberta", True)
         self.sessao = sessao if minha else None
 
     # ---------- ações ----------
@@ -183,7 +183,7 @@ class Online(Tela):
         self.link("Voltar", 60, 34, self.sair)
         self.escrever("Jogar online", 60, 66, 42, titulo=True)
         if not self.url:
-            self.indisponivel()
+            self.em_breve()
         elif self.esperando:
             self.sala_de_espera()
         elif self.conexao:
@@ -191,11 +191,27 @@ class Online(Tela):
         else:
             self.formulario()
 
-    def indisponivel(self):
-        self.escrever("O online ainda não está disponível", 640, 300, 36, titulo=True, ancora="midtop")
-        self.escrever("Ele chega numa próxima versão.", 640, 366, 21, ancora="midtop")
-        self.escrever("Todo o resto do jogo funciona normalmente.", 640, 400, 19, self.cor.fraco, ancora="midtop")
-        self.principal("Voltar ao menu", 475, 480, 330, lambda: self.app.ir("inicio"))
+    def tabuleiro_ao_lado(self, invertido=False):
+        v = self.visao
+        v.invertido = invertido
+        v.encaixar(self.ret(40, 140, 600, 600))
+        v.fundo(self.sup)
+        v.pecas(self.sup, chess.Board())
+
+    def em_breve(self):
+        self.tabuleiro_ao_lado()
+        x = 700
+        self.escrever("Em breve", x, 270, 56, titulo=True)
+        fim = self.paragrafo("Jogar com um amigo por código chega numa próxima versão.", x, 356, 500, 24)
+        self.paragrafo(
+            "Por enquanto, dá para jogar a dois neste mesmo computador, em Nova partida.",
+            x,
+            fim + 16,
+            500,
+            18,
+            self.cor.fraco,
+        )
+        self.principal("Voltar ao menu", x, 540, 330, lambda: self.app.ir("inicio"))
 
     def conectando(self):
         passou = time.monotonic() - self.desde
@@ -234,11 +250,7 @@ class Online(Tela):
 
     def formulario(self):
         a = self.ajustes
-        v = self.visao
-        v.invertido = self.aba == 0 and a.online_cor == 1
-        v.encaixar(self.ret(40, 140, 600, 600))
-        v.fundo(self.sup)
-        v.pecas(self.sup, chess.Board())
+        self.tabuleiro_ao_lado(self.aba == 0 and a.online_cor == 1)
         x, largura = 700, 520
         if self.sessao:
             self.escrever(f"Partida aberta na sala {self.sessao['codigo']}", x, 76, 18)

@@ -4,18 +4,12 @@ Gerado de `recursos/novidades.json` por `ferramentas/changelog.py`. Edite o JSON
 
 ## 1.1.0 (29/12/2026)
 
-Agora dá para jogar pela internet, cada um na sua casa: um cria a sala, o outro digita o código.
+Esta versão não traz nada novo para jogar. O menu ganhou Jogar online, marcado como Em breve: jogar com um amigo por código ainda não funciona.
 
 ### Novo
 
-- Jogar online, no menu: criar uma sala ou entrar com o código de um amigo.
-- Quem cria escolhe o relógio, a cor (ou sorteio) e xadrez clássico ou Xadrez960.
-- Durante a partida dá para desistir, propor empate e pedir revanche, com as cores trocadas.
-- Aviso na tela quando o outro cai ou volta. Quem não volta em 3 minutos perde por abandono; o relógio continua correndo.
-- Se ninguém fizer o primeiro lance em 5 minutos, a partida é cancelada, sem vencedor.
-- A partida online entra no histórico e pode ser revista e salva em PGN. Ela não mexe no seu rank nem no placar.
-- Online não tem dica, desfazer nem barra de vantagem, e não há bate-papo.
-- A internet só é usada quando você abre Jogar online. O resto do jogo continua funcionando sem ela.
+- No menu há Jogar online, marcado como Em breve. A tela só avisa que jogar com um amigo por código chega numa próxima versão.
+- Suas partidas, configurações, rank e progresso das lições continuam como estavam.
 
 ## 1.0.1 (29/12/2026)
 

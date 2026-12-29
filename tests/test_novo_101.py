@@ -178,11 +178,3 @@ def test_som_desliga_e_volta_no_mesmo_volume(mesa):
     mesa.desenhar()
     tecla(mesa, pygame.K_m)
     assert mesa.app.ajustes.volume == 3
-
-
-def test_destaque_da_1_1_0_leva_ao_jogar_online(mesa):
-    mesa.app.ir("novidades")
-    mesa.desenhar()
-    area, _ = next((r, a) for r, a in mesa.tela.areas if r.w > 300)
-    mesa.tela.evento(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=area.center))
-    assert type(mesa.tela).__name__ == "Online"
