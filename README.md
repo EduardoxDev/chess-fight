@@ -2,8 +2,8 @@
 
 # Chess Fight
 
-Xadrez para Windows escrito em Python: tabuleiro em 2D ou em perspectiva, adversário próprio, desafios de mate
-e temas configuráveis
+Xadrez para Windows escrito em Python: tabuleiro em 2D ou em perspectiva, adversário próprio, lições no tabuleiro,
+desafios de mate e temas configuráveis
 
 [![Testes](https://github.com/EduardoxDev/chess-fight/actions/workflows/testes.yml/badge.svg)](https://github.com/EduardoxDev/chess-fight/actions/workflows/testes.yml)
 [![Versão](https://img.shields.io/github/v/release/EduardoxDev/chess-fight?label=vers%C3%A3o)](https://github.com/EduardoxDev/chess-fight/releases/latest)
@@ -46,6 +46,8 @@ e abra. É um arquivo só, sem instalador.
 | **Regras** | Roque, en passant, promoção, afogamento, repetição, 50 lances e material insuficiente |
 | **Relógio** | De 1 a 30 minutos, com ou sem acréscimo |
 | **Análise** | Dica, desfazer, revisão de lances e barra de vantagem |
+| **Aprender** | 48 lições em 5 níveis, do movimento das peças a partidas clássicas, com progresso salvo |
+| **Novidades** | O que mudou em cada versão, dentro do jogo |
 | **Desafios** | 12 mates em 1 e 12 mates em 2, cada um com solução única verificada por teste |
 | **Partidas** | 3 clássicas para assistir, histórico das suas e exportação em PGN |
 | **Visual** | 12 tabuleiros, 11 molduras, 10 estilos de peça, 7 fundos e 8 conjuntos prontos |
@@ -67,6 +69,7 @@ e abra. É um arquivo só, sem instalador.
 | Setas ou roda do mouse | Rever lances |
 | `H` | Dica |
 | `Z` | Desfazer |
+| `M` | Desligar e ligar o som |
 | `F` | Virar o tabuleiro |
 | `F11` | Tela cheia |
 | `Esc` | Voltar |
@@ -96,6 +99,9 @@ O desenvolvimento é feito no Windows. Os testes também rodam no Linux, onde o 
 | `ruff check .` e `ruff format .` | Estilo do código |
 | `python -m pytest` | Testes, sem abrir janela |
 | `python ferramentas/fotos.py` | Refaz as capturas deste README |
+| `python ferramentas/changelog.py` | Gera o CHANGELOG.md a partir de `recursos/novidades.json` |
+| `python ferramentas/tabela_finais.py` | Confere os finais das lições no banco de finais do Lichess |
+| `python ferramentas/fotos_novidades.py` | Refaz as imagens da tela Novidades |
 | `python ferramentas/animacao.py` | Refaz a animação (precisa do ffmpeg) |
 | `gerar_exe.bat` | Gera `dist\ChessFight.exe` |
 
@@ -119,13 +125,13 @@ flowchart LR
 
 ```
 chessfight/     o jogo
-recursos/       peças em SVG e desafios
+recursos/       peças em SVG, desafios, lições e novidades
 tests/          testes automáticos
 ferramentas/    geradores de desafios, capturas e animação
 docs/           imagens
 ```
 
-Ajustes, placar e partida em andamento ficam em `%APPDATA%\ChessFight`.
+Ajustes, placar, progresso das lições e partida em andamento ficam em `%APPDATA%\ChessFight`.
 
 Ao enviar uma tag `v*`, o GitHub Actions roda os testes, gera o executável e publica a release.
 

@@ -19,9 +19,10 @@ def test_clicar_no_centro_de_cada_casa_devolve_a_propria_casa(mesa, classe, inve
     assert v.casa_em((0, 0)) is None
 
 
-@pytest.mark.parametrize(
-    "nome", ["inicio", "nova", "configuracoes", "desafios", "desafio", "partidas", "aprender", "licao", "novidades"]
-)
+TELAS = "inicio nova configuracoes desafios desafio partidas aprender licao novidades".split()
+
+
+@pytest.mark.parametrize("nome", TELAS)
 def test_toda_tela_desenha_em_varios_tamanhos(mesa, nome):
     mesa.app.ir(nome)
     for tamanho in [(900, 600), (1280, 800), (1920, 1080), (800, 900)]:

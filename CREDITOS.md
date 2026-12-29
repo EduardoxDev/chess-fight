@@ -17,3 +17,6 @@ Os arquivos das peças foram obtidos do repositório [lila](https://github.com/l
 Madeira, mármore, couro, metal, feltro e sons são gerados pelo próprio jogo.
 Os desafios foram produzidos por `ferramentas/gerar_desafios.py`.
 As partidas clássicas são de domínio público.
+Os textos das lições são do próprio projeto. Algumas posições são clássicas e levam o nome de quem as criou ou jogou
+(Morphy, Lucena, Philidor, Réti, Fischer, Kasparov). Os finais foram conferidos no
+[banco de finais do Lichess](https://tablebase.lichess.ovh).
